@@ -110,7 +110,7 @@
   {
    "code": "DEMO0002",
    "mediaType": 2,
-   "caption": "Como monto roteiro de 7 dias em Portugal usando Google Maps e Notion: listas por cidade e um banco de dados com horários.",
+   "caption": "Como monto um roteiro de 7 dias em Portugal usando Google Maps e Notion:\n1. No Google Maps, crie uma lista para cada cidade.\n2. Salve nela os lugares que quer visitar.\n3. Veja quais ficam perto e agrupe por dia.\n4. No Notion, crie um banco de dados com dia, lugar e horário.\n5. Cole o link da lista do Maps em cada dia.\nDeixe uma tarde livre por cidade.",
    "username": "mochila.exemplo",
    "fullName": "",
    "duration": 42,
@@ -145,12 +145,19 @@
     ]
    },
    "details": {
-    "points": [],
-    "ordered": false,
+    "points": [
+     "No Google Maps, crie uma lista para cada cidade.",
+     "Salve em cada lista os lugares que quer visitar.",
+     "Veja quais lugares ficam perto uns dos outros e agrupe-os por dia.",
+     "No Notion, crie um banco de dados com dia, lugar e horário.",
+     "Cole o link da lista do Maps em cada dia do banco de dados do Notion.",
+     "Deixe uma tarde livre por cidade."
+    ],
+    "ordered": true,
     "ingredients": [],
     "places": [],
     "copy": "",
-    "missing": "O passo a passo da montagem das listas no Google Maps e do banco de dados no Notion não está na legenda."
+    "missing": ""
    }
   },
   {
@@ -241,7 +248,7 @@
   {
    "code": "DEMO0005",
    "mediaType": 2,
-   "caption": "Buenos Aires em 3 dias: San Telmo no domingo, livraria El Ateneo e um café notável por tarde.",
+   "caption": "Buenos Aires em 3 dias:\nDia 1: San Telmo, de preferência no domingo, por causa da feira.\nDia 2: livraria El Ateneo Grand Splendid, na Av. Santa Fe, 1860.\nDia 3: Palermo sem pressa.\nE um café notável por tarde.",
    "username": "mala.exemplo",
    "fullName": "",
    "duration": 93,
@@ -279,31 +286,42 @@
     ]
    },
    "details": {
-    "points": [],
-    "ordered": false,
+    "points": [
+     "Dia 1: visite San Telmo, de preferência no domingo, por causa da feira.",
+     "Dia 2: visite a livraria El Ateneo Grand Splendid.",
+     "Dia 3: passeie por Palermo sem pressa.",
+     "Inclua um café notável por tarde."
+    ],
+    "ordered": true,
     "ingredients": [],
     "places": [
      {
-      "name": "San Telmo, Buenos Aires",
+      "name": "San Telmo",
       "address": "",
-      "hours": "domingo",
+      "hours": "Domingo, de preferência, por causa da feira",
       "price": ""
      },
      {
-      "name": "Livraria El Ateneo, Buenos Aires",
+      "name": "El Ateneo Grand Splendid",
+      "address": "Av. Santa Fe, 1860",
+      "hours": "",
+      "price": ""
+     },
+     {
+      "name": "Palermo",
       "address": "",
       "hours": "",
       "price": ""
      }
     ],
     "copy": "",
-    "missing": "Os nomes dos cafés notáveis e a divisão do roteiro por dia não estão na legenda."
+    "missing": ""
    }
   },
   {
    "code": "DEMO0006",
    "mediaType": 2,
-   "caption": "Google Flights: como ativar alerta de preço e comparar datas flexíveis antes de comprar passagem.",
+   "caption": "Google Flights: como criar alerta de preço de passagem.\n1. Pesquise origem, destino e datas.\n2. Ative a opção de monitorar preços.\n3. Abra a grade de datas para comparar dias próximos.\n4. Espere o aviso por e-mail antes de comprar.",
    "username": "mala.exemplo",
    "fullName": "",
    "duration": 40,
@@ -331,18 +349,23 @@
     ]
    },
    "details": {
-    "points": [],
-    "ordered": false,
+    "points": [
+     "Pesquise origem, destino e datas no Google Flights.",
+     "Ative a opção de monitorar preços.",
+     "Abra a grade de datas para comparar dias próximos.",
+     "Espere o aviso por e-mail antes de comprar."
+    ],
+    "ordered": true,
     "ingredients": [],
     "places": [],
     "copy": "",
-    "missing": "O passo a passo para ativar o alerta de preço e comparar datas flexíveis não está na legenda."
+    "missing": ""
    }
   },
   {
    "code": "DEMO0007",
    "mediaType": 2,
-   "caption": "Pão de fermentação natural para iniciantes: 500 g de farinha, 350 ml de água, 100 g de levain, 10 g de sal. Geladeira por 12 horas.",
+   "caption": "Pão de fermentação natural para iniciantes.\nIngredientes: 500 g de farinha, 350 ml de água, 100 g de levain, 10 g de sal.\n1. Misture a farinha e a água e descanse 30 minutos.\n2. Junte o levain e o sal.\n3. Dobre a massa 4 vezes, a cada 30 minutos.\n4. Modele e deixe na geladeira por 12 horas.\n5. Asse em panela tampada a 230 graus por 25 minutos e mais 20 sem a tampa.",
    "username": "cozinha.exemplo",
    "fullName": "",
    "duration": 57,
@@ -364,8 +387,14 @@
     "entities": []
    },
    "details": {
-    "points": [],
-    "ordered": false,
+    "points": [
+     "Misture a farinha e a água e deixe descansar por 30 minutos.",
+     "Junte o levain e o sal.",
+     "Dobre a massa 4 vezes, a cada 30 minutos.",
+     "Modele o pão e deixe na geladeira por 12 horas.",
+     "Asse em panela tampada a 230 graus por 25 minutos e mais 20 minutos sem a tampa."
+    ],
+    "ordered": true,
     "ingredients": [
      "500 g de farinha",
      "350 ml de água",
@@ -374,13 +403,13 @@
     ],
     "places": [],
     "copy": "",
-    "missing": "O modo de preparo, além das 12 horas de geladeira, e o tempo de forno não estão na legenda."
+    "missing": ""
    }
   },
   {
    "code": "DEMO0008",
    "mediaType": 2,
-   "caption": "Molho de tomate assado: forno a 200 graus por 45 minutos com alho e azeite. Rende para congelar.",
+   "caption": "Molho de tomate assado para congelar.\nIngredientes: 1,5 kg de tomate, 6 dentes de alho, 4 colheres de azeite, sal.\n1. Corte os tomates ao meio e tempere com alho, azeite e sal.\n2. Asse a 200 graus por 45 minutos.\n3. Bata tudo e congele em porções.",
    "username": "cozinha.exemplo",
    "fullName": "",
    "duration": 74,
@@ -402,16 +431,21 @@
     "entities": []
    },
    "details": {
-    "points": [],
-    "ordered": false,
+    "points": [
+     "Corte os tomates ao meio e tempere com alho, azeite e sal.",
+     "Asse a 200 graus por 45 minutos.",
+     "Bata tudo e congele em porções."
+    ],
+    "ordered": true,
     "ingredients": [
-     "tomate (quantidade não informada)",
-     "alho (quantidade não informada)",
-     "azeite (quantidade não informada)"
+     "1,5 kg de tomate",
+     "6 dentes de alho",
+     "4 colheres de azeite",
+     "sal"
     ],
     "places": [],
     "copy": "",
-    "missing": "As quantidades dos ingredientes não estão na legenda."
+    "missing": ""
    }
   },
   {
@@ -455,7 +489,7 @@
   {
    "code": "DEMO0010",
    "mediaType": 2,
-   "caption": "Homus cremoso: o segredo é gelo no processador e tirar a casca do grão-de-bico.",
+   "caption": "Homus cremoso. Ingredientes: 400 g de grão-de-bico cozido, 3 colheres de tahine, 1 limão, 1 dente de alho, 3 cubos de gelo.\n1. Tire a casca do grão-de-bico.\n2. Bata com o tahine, o limão e o alho.\n3. Junte o gelo e bata até ficar liso.",
    "username": "marmita.exemplo",
    "fullName": "",
    "duration": 38,
@@ -477,21 +511,28 @@
     "entities": []
    },
    "details": {
-    "points": [],
-    "ordered": false,
+    "points": [
+     "Tire a casca do grão-de-bico.",
+     "Bata o grão-de-bico com o tahine, o limão e o alho.",
+     "Junte o gelo e bata até ficar liso."
+    ],
+    "ordered": true,
     "ingredients": [
-     "grão-de-bico (quantidade não informada)",
-     "gelo (quantidade não informada)"
+     "400 g de grão-de-bico cozido",
+     "3 colheres de tahine",
+     "1 limão",
+     "1 dente de alho",
+     "3 cubos de gelo"
     ],
     "places": [],
     "copy": "",
-    "missing": "A lista completa de ingredientes, as quantidades e o modo de preparo não estão na legenda."
+    "missing": ""
    }
   },
   {
    "code": "DEMO0011",
    "mediaType": 2,
-   "caption": "Como preparo café coado na V60: 15 g de café para 250 ml de água, moagem média, 2:30 de extração.",
+   "caption": "Café coado na V60: 15 g de café, 250 ml de água, moagem média.\n1. Escalde o filtro.\n2. Despeje 40 ml de água e espere 30 segundos.\n3. Complete a água em círculos, em duas vezes.\n4. Termine a extração perto de 2:30.",
    "username": "cafe.exemplo",
    "fullName": "",
    "duration": 55,
@@ -524,10 +565,15 @@
     ]
    },
    "details": {
-    "points": [],
-    "ordered": false,
+    "points": [
+     "Escalde o filtro.",
+     "Despeje 40 ml de água sobre o café e espere 30 segundos.",
+     "Complete a água em círculos, em duas vezes.",
+     "Termine a extração perto de 2:30."
+    ],
+    "ordered": true,
     "ingredients": [
-     "15 g de café",
+     "15 g de café (moagem média)",
      "250 ml de água"
     ],
     "places": [],
@@ -571,7 +617,7 @@
   {
    "code": "DEMO0013",
    "mediaType": 2,
-   "caption": "Git em 60 segundos: diferença entre merge e rebase, e quando usar cada um.",
+   "caption": "Git em 60 segundos: merge ou rebase?\nMerge preserva a história como aconteceu e cria um commit de união. Rebase reescreve os seus commits por cima da outra branch e deixa a história reta.\nUse rebase só em branch que é só sua. Em branch compartilhada, use merge.\nPara copiar: git pull --rebase origin main",
    "username": "dev.exemplo",
    "fullName": "",
    "duration": 89,
@@ -599,12 +645,17 @@
     ]
    },
    "details": {
-    "points": [],
+    "points": [
+     "Merge preserva a história como aconteceu e cria um commit de união.",
+     "Rebase reescreve os seus commits por cima da outra branch e deixa a história reta.",
+     "Use rebase só em branch que é só sua.",
+     "Em branch compartilhada, use merge."
+    ],
     "ordered": false,
     "ingredients": [],
     "places": [],
-    "copy": "",
-    "missing": "A explicação da diferença entre merge e rebase e de quando usar cada um só está no vídeo."
+    "copy": "git pull --rebase origin main",
+    "missing": ""
    }
   },
   {
@@ -727,7 +778,7 @@
   {
    "code": "DEMO0017",
    "mediaType": 2,
-   "caption": "3 erros de acessibilidade em formulários: label ausente, foco invisível e erro só pela cor.",
+   "caption": "3 erros de acessibilidade em formulários:\n1. Campo sem label: placeholder não substitui label.\n2. Foco invisível: nunca remova o outline sem colocar outro no lugar.\n3. Erro só pela cor: escreva o que aconteceu e como corrigir.",
    "username": "front.exemplo",
    "fullName": "",
    "duration": 87,
@@ -750,18 +801,22 @@
     "entities": []
    },
    "details": {
-    "points": [],
+    "points": [
+     "Campo sem label é erro: placeholder não substitui label.",
+     "Foco invisível é erro: nunca remova o outline sem colocar outro no lugar.",
+     "Indicar erro só pela cor não basta: escreva o que aconteceu e como corrigir."
+    ],
     "ordered": false,
     "ingredients": [],
     "places": [],
     "copy": "",
-    "missing": "Os detalhes sobre os três erros só estão no vídeo."
+    "missing": ""
    }
   },
   {
    "code": "DEMO0018",
    "mediaType": 2,
-   "caption": "Playwright: seu primeiro teste de ponta a ponta em 5 minutos, com gravação de passos. playwright.dev",
+   "caption": "Playwright: seu primeiro teste de ponta a ponta em 5 minutos.\n1. Crie o projeto com npm init playwright@latest\n2. Grave os passos com npx playwright codegen\n3. Rode com npx playwright test\n4. Veja o relatório com npx playwright show-report\nplaywright.dev",
    "username": "qa.exemplo",
    "fullName": "",
    "duration": 34,
@@ -789,12 +844,17 @@
     ]
    },
    "details": {
-    "points": [],
-    "ordered": false,
+    "points": [
+     "Crie o projeto com npm init playwright@latest.",
+     "Grave os passos com npx playwright codegen.",
+     "Rode o teste com npx playwright test.",
+     "Veja o relatório com npx playwright show-report."
+    ],
+    "ordered": true,
     "ingredients": [],
     "places": [],
     "copy": "",
-    "missing": "O passo a passo do primeiro teste com gravação só está no vídeo."
+    "missing": ""
    }
   },
   {
@@ -978,7 +1038,7 @@
   {
    "code": "DEMO0024",
    "mediaType": 2,
-   "caption": "Rodando modelo de linguagem no próprio computador com Ollama: requisitos de memória e primeiros passos. ollama.com",
+   "caption": "Rodando um modelo de linguagem no próprio computador com Ollama.\n1. Baixe o instalador em ollama.com\n2. No terminal, rode ollama run llama3.2\n3. Converse ali mesmo, sem internet depois do download.\nFeche programas pesados antes: o modelo ocupa memória.",
    "username": "prompt.exemplo",
    "fullName": "",
    "duration": 66,
@@ -1006,12 +1066,17 @@
     ]
    },
    "details": {
-    "points": [],
-    "ordered": false,
+    "points": [
+     "Feche programas pesados antes de começar, porque o modelo ocupa memória.",
+     "Baixe o instalador do Ollama em ollama.com.",
+     "No terminal, rode ollama run llama3.2.",
+     "Converse com o modelo no próprio terminal, sem precisar de internet depois do download."
+    ],
+    "ordered": true,
     "ingredients": [],
     "places": [],
-    "copy": "",
-    "missing": "Os requisitos de memória e os primeiros passos com o Ollama só estão no vídeo."
+    "copy": "ollama run llama3.2",
+    "missing": "A legenda não informa os requisitos de memória em números; talvez estejam no vídeo."
    }
   },
   {
@@ -1208,7 +1273,7 @@
   {
    "code": "DEMO0030",
    "mediaType": 2,
-   "caption": "Hábitos Atômicos em 4 ideias: torne óbvio, atraente, fácil e satisfatório.",
+   "caption": "Hábitos Atômicos em 4 ideias:\nTorne óbvio: deixe o livro em cima do travesseiro.\nTorne atraente: junte o hábito com algo de que você gosta.\nTorne fácil: comece com dois minutos.\nTorne satisfatório: marque cada dia em um calendário.",
    "username": "leitura.exemplo",
    "fullName": "",
    "duration": 28,
@@ -1237,12 +1302,17 @@
     ]
    },
    "details": {
-    "points": [],
+    "points": [
+     "Torne o hábito óbvio: para ler, por exemplo, deixe o livro em cima do travesseiro.",
+     "Torne o hábito atraente: junte-o com algo de que você gosta.",
+     "Torne o hábito fácil: comece com dois minutos.",
+     "Torne o hábito satisfatório: marque cada dia em um calendário."
+    ],
     "ordered": false,
     "ingredients": [],
     "places": [],
     "copy": "",
-    "missing": "A explicação de como aplicar cada uma das 4 ideias não está na legenda."
+    "missing": ""
    }
   },
   {
@@ -1328,7 +1398,7 @@
   {
    "code": "DEMO0033",
    "mediaType": 2,
-   "caption": "Repetição espaçada com Anki: como criar cartões que funcionam. apps.ankiweb.net",
+   "caption": "Repetição espaçada com Anki: como criar cartões que funcionam.\nUma pergunta por cartão. Resposta curta. Escreva com as suas palavras. Use imagem quando ajudar. Revise todo dia, mesmo que por 10 minutos.\napps.ankiweb.net",
    "username": "estudo.exemplo",
    "fullName": "",
    "duration": 79,
@@ -1356,12 +1426,18 @@
     ]
    },
    "details": {
-    "points": [],
+    "points": [
+     "Faça uma única pergunta por cartão.",
+     "Mantenha a resposta do cartão curta.",
+     "Escreva os cartões com as suas próprias palavras.",
+     "Use imagem no cartão quando ela ajudar.",
+     "Revise os cartões todo dia, mesmo que por apenas 10 minutos."
+    ],
     "ordered": false,
     "ingredients": [],
     "places": [],
     "copy": "",
-    "missing": "As orientações para criar cartões que funcionam não estão na legenda."
+    "missing": ""
    }
   },
   {
@@ -1400,7 +1476,7 @@
   {
    "code": "DEMO0035",
    "mediaType": 2,
-   "caption": "Método STAR para entrevistas: situação, tarefa, ação e resultado, com um exemplo.",
+   "caption": "Método STAR para entrevistas:\nSituação: em uma frase, onde você estava.\nTarefa: o que era sua responsabilidade.\nAção: o que você fez, na primeira pessoa.\nResultado: o que mudou, com número se houver.",
    "username": "carreira.exemplo",
    "fullName": "",
    "duration": 43,
@@ -1422,12 +1498,17 @@
     "entities": []
    },
    "details": {
-    "points": [],
-    "ordered": false,
+    "points": [
+     "Situação: diga em uma frase onde você estava.",
+     "Tarefa: explique o que era sua responsabilidade.",
+     "Ação: conte o que você fez, na primeira pessoa.",
+     "Resultado: mostre o que mudou, com número se houver."
+    ],
+    "ordered": true,
     "ingredients": [],
     "places": [],
     "copy": "",
-    "missing": "O exemplo de resposta com o método STAR não está na legenda."
+    "missing": "O exemplo citado no resumo não está na legenda."
    }
   },
   {
@@ -1538,7 +1619,7 @@
   {
    "code": "DEMO0039",
    "mediaType": 2,
-   "caption": "Planejamento semanal no Notion: 3 prioridades, blocos de foco e revisão na sexta.",
+   "caption": "Planejamento semanal no Notion:\n1. Na segunda, escolha 3 prioridades.\n2. Reserve blocos de foco de 90 minutos no calendário.\n3. Na sexta, revise o que ficou e por quê.",
    "username": "foco.exemplo",
    "fullName": "",
    "duration": 41,
@@ -1567,12 +1648,16 @@
     ]
    },
    "details": {
-    "points": [],
-    "ordered": false,
+    "points": [
+     "Na segunda, escolha 3 prioridades para a semana.",
+     "Reserve blocos de foco de 90 minutos no calendário.",
+     "Na sexta, revise o que ficou pendente e por quê."
+    ],
+    "ordered": true,
     "ingredients": [],
     "places": [],
     "copy": "",
-    "missing": "A legenda não detalha como montar o planejamento no Notion."
+    "missing": ""
    }
   },
   {
@@ -1645,7 +1730,7 @@
   {
    "code": "DEMO0042",
    "mediaType": 2,
-   "caption": "Treino em casa com um par de halteres: 4 exercícios, 3 séries.",
+   "caption": "Treino em casa com um par de halteres, 3 séries de 12:\n1. Agachamento segurando os halteres\n2. Remada curvada\n3. Supino no chão\n4. Desenvolvimento de ombros\nDescanse 60 segundos entre as séries.",
    "username": "corpo.exemplo",
    "fullName": "",
    "duration": 92,
@@ -1667,12 +1752,18 @@
     "entities": []
    },
    "details": {
-    "points": [],
-    "ordered": false,
+    "points": [
+     "Agachamento segurando os halteres: 3 séries de 12.",
+     "Remada curvada com halteres: 3 séries de 12.",
+     "Supino no chão com halteres: 3 séries de 12.",
+     "Desenvolvimento de ombros com halteres: 3 séries de 12.",
+     "Descanse 60 segundos entre as séries."
+    ],
+    "ordered": true,
     "ingredients": [],
     "places": [],
     "copy": "",
-    "missing": "Os nomes dos 4 exercícios e as repetições não estão na legenda."
+    "missing": ""
    }
   },
   {
