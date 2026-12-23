@@ -1,0 +1,1398 @@
+{
+ "collections": [
+  {
+   "id": "1",
+   "name": "Viagens"
+  },
+  {
+   "id": "2",
+   "name": "Comida"
+  },
+  {
+   "id": "3",
+   "name": "Código"
+  },
+  {
+   "id": "4",
+   "name": "IA"
+  },
+  {
+   "id": "5",
+   "name": "Foto"
+  },
+  {
+   "id": "6",
+   "name": "Livros"
+  },
+  {
+   "id": "7",
+   "name": "Trabalho"
+  },
+  {
+   "id": "8",
+   "name": "Saúde"
+  },
+  {
+   "id": "9",
+   "name": "Filmes"
+  }
+ ],
+ "items": [
+  {
+   "code": "DEMO0001",
+   "mediaType": 2,
+   "caption": "3 miradouros em Lisboa para ver o pôr do sol: Graça, Santa Catarina e Senhora do Monte. Chegue 40 minutos antes.",
+   "username": "mochila.exemplo",
+   "fullName": "",
+   "duration": 25,
+   "takenAt": null,
+   "location": {
+    "name": "Lisboa",
+    "city": "",
+    "lat": null,
+    "lng": null
+   },
+   "thumb": null,
+   "video": null,
+   "subtitles": null,
+   "collections": [
+    "1"
+   ],
+   "ai": {
+    "title": "Três miradouros para o pôr do sol em Lisboa",
+    "summary": "3 miradouros em Lisboa para ver o pôr do sol: Graça, Santa Catarina e Senhora do Monte. Chegue 40 minutos antes.",
+    "area": "Viagens",
+    "topics": [
+     "Portugal",
+     "Roteiros"
+    ],
+    "entities": [
+     {
+      "name": "Lisboa",
+      "kind": "lugar",
+      "url": null
+     },
+     {
+      "name": "Miradouro da Graça",
+      "kind": "lugar",
+      "url": null
+     }
+    ]
+   }
+  },
+  {
+   "code": "DEMO0002",
+   "mediaType": 2,
+   "caption": "Como monto roteiro de 7 dias em Portugal usando Google Maps e Notion: listas por cidade e um banco de dados com horários.",
+   "username": "mochila.exemplo",
+   "fullName": "",
+   "duration": 42,
+   "takenAt": null,
+   "location": null,
+   "thumb": null,
+   "video": null,
+   "subtitles": null,
+   "collections": [
+    "1"
+   ],
+   "ai": {
+    "title": "Roteiro de 7 dias em Portugal com Maps e Notion",
+    "summary": "Como monto roteiro de 7 dias em Portugal usando Google Maps e Notion: listas por cidade e um banco de dados com horários.",
+    "area": "Viagens",
+    "topics": [
+     "Portugal",
+     "Roteiros",
+     "Organização pessoal"
+    ],
+    "entities": [
+     {
+      "name": "Google Maps",
+      "kind": "ferramenta",
+      "url": null
+     },
+     {
+      "name": "Notion",
+      "kind": "ferramenta",
+      "url": null
+     }
+    ]
+   }
+  },
+  {
+   "code": "DEMO0003",
+   "mediaType": 2,
+   "caption": "Trilha da Fumaça: 12 km ida e volta, leve 2 litros de água e comece antes das 8h.",
+   "username": "trilhas.exemplo",
+   "fullName": "",
+   "duration": 59,
+   "takenAt": null,
+   "location": {
+    "name": "Chapada Diamantina",
+    "city": "",
+    "lat": null,
+    "lng": null
+   },
+   "thumb": null,
+   "video": null,
+   "subtitles": null,
+   "collections": [
+    "1"
+   ],
+   "ai": {
+    "title": "Trilha da Fumaça na Chapada Diamantina",
+    "summary": "Trilha da Fumaça: 12 km ida e volta, leve 2 litros de água e comece antes das 8h.",
+    "area": "Viagens",
+    "topics": [
+     "Trilhas"
+    ],
+    "entities": [
+     {
+      "name": "Chapada Diamantina",
+      "kind": "lugar",
+      "url": null
+     }
+    ]
+   }
+  },
+  {
+   "code": "DEMO0004",
+   "mediaType": 2,
+   "caption": "O que levar numa mochila de 40 litros para 5 dias de trilha. Checklist completo na legenda: camadas, lanterna, kit de primeiros socorros.",
+   "username": "trilhas.exemplo",
+   "fullName": "",
+   "duration": 76,
+   "takenAt": null,
+   "location": null,
+   "thumb": null,
+   "video": null,
+   "subtitles": null,
+   "collections": [
+    "1"
+   ],
+   "ai": {
+    "title": "O que levar numa mochila de 40 litros",
+    "summary": "O que levar numa mochila de 40 litros para 5 dias de trilha. Checklist completo na legenda: camadas, lanterna, kit de primeiros socorros.",
+    "area": "Viagens",
+    "topics": [
+     "Trilhas",
+     "Bagagem"
+    ],
+    "entities": []
+   }
+  },
+  {
+   "code": "DEMO0005",
+   "mediaType": 2,
+   "caption": "Buenos Aires em 3 dias: San Telmo no domingo, livraria El Ateneo e um café notável por tarde.",
+   "username": "mala.exemplo",
+   "fullName": "",
+   "duration": 93,
+   "takenAt": null,
+   "location": {
+    "name": "Buenos Aires",
+    "city": "",
+    "lat": null,
+    "lng": null
+   },
+   "thumb": null,
+   "video": null,
+   "subtitles": null,
+   "collections": [
+    "1"
+   ],
+   "ai": {
+    "title": "Buenos Aires em três dias",
+    "summary": "Buenos Aires em 3 dias: San Telmo no domingo, livraria El Ateneo e um café notável por tarde.",
+    "area": "Viagens",
+    "topics": [
+     "Roteiros"
+    ],
+    "entities": [
+     {
+      "name": "San Telmo",
+      "kind": "lugar",
+      "url": null
+     },
+     {
+      "name": "El Ateneo",
+      "kind": "lugar",
+      "url": null
+     }
+    ]
+   }
+  },
+  {
+   "code": "DEMO0006",
+   "mediaType": 2,
+   "caption": "Google Flights: como ativar alerta de preço e comparar datas flexíveis antes de comprar passagem.",
+   "username": "mala.exemplo",
+   "fullName": "",
+   "duration": 40,
+   "takenAt": null,
+   "location": null,
+   "thumb": null,
+   "video": null,
+   "subtitles": null,
+   "collections": [
+    "1"
+   ],
+   "ai": {
+    "title": "Alerta de preço de passagem no Google Flights",
+    "summary": "Google Flights: como ativar alerta de preço e comparar datas flexíveis antes de comprar passagem.",
+    "area": "Viagens",
+    "topics": [
+     "Passagens"
+    ],
+    "entities": [
+     {
+      "name": "Google Flights",
+      "kind": "ferramenta",
+      "url": null
+     }
+    ]
+   }
+  },
+  {
+   "code": "DEMO0007",
+   "mediaType": 2,
+   "caption": "Pão de fermentação natural para iniciantes: 500 g de farinha, 350 ml de água, 100 g de levain, 10 g de sal. Geladeira por 12 horas.",
+   "username": "cozinha.exemplo",
+   "fullName": "",
+   "duration": 57,
+   "takenAt": null,
+   "location": null,
+   "thumb": null,
+   "video": null,
+   "subtitles": null,
+   "collections": [
+    "2"
+   ],
+   "ai": {
+    "title": "Pão de fermentação natural para iniciantes",
+    "summary": "Pão de fermentação natural para iniciantes: 500 g de farinha, 350 ml de água, 100 g de levain, 10 g de sal. Geladeira por 12 horas.",
+    "area": "Cozinha",
+    "topics": [
+     "Pães"
+    ],
+    "entities": []
+   }
+  },
+  {
+   "code": "DEMO0008",
+   "mediaType": 2,
+   "caption": "Molho de tomate assado: forno a 200 graus por 45 minutos com alho e azeite. Rende para congelar.",
+   "username": "cozinha.exemplo",
+   "fullName": "",
+   "duration": 74,
+   "takenAt": null,
+   "location": null,
+   "thumb": null,
+   "video": null,
+   "subtitles": null,
+   "collections": [
+    "2"
+   ],
+   "ai": {
+    "title": "Molho de tomate assado para congelar",
+    "summary": "Molho de tomate assado: forno a 200 graus por 45 minutos com alho e azeite. Rende para congelar.",
+    "area": "Cozinha",
+    "topics": [
+     "Cozinhar para a semana"
+    ],
+    "entities": []
+   }
+  },
+  {
+   "code": "DEMO0009",
+   "mediaType": 2,
+   "caption": "5 marmitas em 1 hora: frango, grão-de-bico, arroz e legumes assados na mesma assadeira.",
+   "username": "marmita.exemplo",
+   "fullName": "",
+   "duration": 91,
+   "takenAt": null,
+   "location": null,
+   "thumb": null,
+   "video": null,
+   "subtitles": null,
+   "collections": [
+    "2"
+   ],
+   "ai": {
+    "title": "Cinco marmitas em uma hora",
+    "summary": "5 marmitas em 1 hora: frango, grão-de-bico, arroz e legumes assados na mesma assadeira.",
+    "area": "Cozinha",
+    "topics": [
+     "Cozinhar para a semana"
+    ],
+    "entities": []
+   }
+  },
+  {
+   "code": "DEMO0010",
+   "mediaType": 2,
+   "caption": "Homus cremoso: o segredo é gelo no processador e tirar a casca do grão-de-bico.",
+   "username": "marmita.exemplo",
+   "fullName": "",
+   "duration": 38,
+   "takenAt": null,
+   "location": null,
+   "thumb": null,
+   "video": null,
+   "subtitles": null,
+   "collections": [
+    "2"
+   ],
+   "ai": {
+    "title": "Homus cremoso com gelo",
+    "summary": "Homus cremoso: o segredo é gelo no processador e tirar a casca do grão-de-bico.",
+    "area": "Cozinha",
+    "topics": [
+     "Cozinhar para a semana"
+    ],
+    "entities": []
+   }
+  },
+  {
+   "code": "DEMO0011",
+   "mediaType": 2,
+   "caption": "Como preparo café coado na V60: 15 g de café para 250 ml de água, moagem média, 2:30 de extração.",
+   "username": "cafe.exemplo",
+   "fullName": "",
+   "duration": 55,
+   "takenAt": null,
+   "location": {
+    "name": "São Paulo",
+    "city": "",
+    "lat": null,
+    "lng": null
+   },
+   "thumb": null,
+   "video": null,
+   "subtitles": null,
+   "collections": [
+    "2"
+   ],
+   "ai": {
+    "title": "Café coado na V60, passo a passo",
+    "summary": "Como preparo café coado na V60: 15 g de café para 250 ml de água, moagem média, 2:30 de extração.",
+    "area": "Cozinha",
+    "topics": [
+     "Café"
+    ],
+    "entities": [
+     {
+      "name": "V60",
+      "kind": "produto",
+      "url": null
+     }
+    ]
+   }
+  },
+  {
+   "code": "DEMO0012",
+   "mediaType": 2,
+   "caption": "Guia de moagem: do espresso à prensa francesa, com o tempo de extração de cada método.",
+   "username": "cafe.exemplo",
+   "fullName": "",
+   "duration": 72,
+   "takenAt": null,
+   "location": null,
+   "thumb": null,
+   "video": null,
+   "subtitles": null,
+   "collections": [
+    "2"
+   ],
+   "ai": {
+    "title": "Guia de moagem do café",
+    "summary": "Guia de moagem: do espresso à prensa francesa, com o tempo de extração de cada método.",
+    "area": "Cozinha",
+    "topics": [
+     "Café"
+    ],
+    "entities": []
+   }
+  },
+  {
+   "code": "DEMO0013",
+   "mediaType": 2,
+   "caption": "Git em 60 segundos: diferença entre merge e rebase, e quando usar cada um.",
+   "username": "dev.exemplo",
+   "fullName": "",
+   "duration": 89,
+   "takenAt": null,
+   "location": null,
+   "thumb": null,
+   "video": null,
+   "subtitles": null,
+   "collections": [
+    "3"
+   ],
+   "ai": {
+    "title": "Merge ou rebase no Git",
+    "summary": "Git em 60 segundos: diferença entre merge e rebase, e quando usar cada um.",
+    "area": "Programação",
+    "topics": [
+     "Fundamentos"
+    ],
+    "entities": [
+     {
+      "name": "Git",
+      "kind": "ferramenta",
+      "url": null
+     }
+    ]
+   }
+  },
+  {
+   "code": "DEMO0014",
+   "mediaType": 2,
+   "caption": "SQLite aguenta mais do que você pensa: índices, modo WAL e full-text search. Documentação em sqlite.org",
+   "username": "dev.exemplo",
+   "fullName": "",
+   "duration": 36,
+   "takenAt": null,
+   "location": null,
+   "thumb": null,
+   "video": null,
+   "subtitles": null,
+   "collections": [
+    "3"
+   ],
+   "ai": {
+    "title": "O que o SQLite aguenta",
+    "summary": "SQLite aguenta mais do que você pensa: índices, modo WAL e full-text search. Documentação em sqlite.org",
+    "area": "Programação",
+    "topics": [
+     "Banco de dados"
+    ],
+    "entities": [
+     {
+      "name": "SQLite",
+      "kind": "ferramenta",
+      "url": "https://sqlite.org"
+     }
+    ]
+   }
+  },
+  {
+   "code": "DEMO0015",
+   "mediaType": 2,
+   "caption": "Docker para quem nunca usou: imagem, contêiner e volume explicados com uma cozinha.",
+   "username": "dev.exemplo",
+   "fullName": "",
+   "duration": 53,
+   "takenAt": null,
+   "location": null,
+   "thumb": null,
+   "video": null,
+   "subtitles": null,
+   "collections": [
+    "3"
+   ],
+   "ai": {
+    "title": "Docker explicado com uma cozinha",
+    "summary": "Docker para quem nunca usou: imagem, contêiner e volume explicados com uma cozinha.",
+    "area": "Programação",
+    "topics": [
+     "Fundamentos"
+    ],
+    "entities": [
+     {
+      "name": "Docker",
+      "kind": "ferramenta",
+      "url": null
+     }
+    ]
+   }
+  },
+  {
+   "code": "DEMO0016",
+   "mediaType": 2,
+   "caption": "CSS Grid x Flexbox: a regra simples que uso para decidir. Pratique em cssgridgarden.com",
+   "username": "front.exemplo",
+   "fullName": "",
+   "duration": 70,
+   "takenAt": null,
+   "location": null,
+   "thumb": null,
+   "video": null,
+   "subtitles": null,
+   "collections": [
+    "3"
+   ],
+   "ai": {
+    "title": "CSS Grid ou Flexbox: como decidir",
+    "summary": "CSS Grid x Flexbox: a regra simples que uso para decidir. Pratique em cssgridgarden.com",
+    "area": "Programação",
+    "topics": [
+     "Front-end"
+    ],
+    "entities": [
+     {
+      "name": "CSS Grid Garden",
+      "kind": "site",
+      "url": "https://cssgridgarden.com"
+     }
+    ]
+   }
+  },
+  {
+   "code": "DEMO0017",
+   "mediaType": 2,
+   "caption": "3 erros de acessibilidade em formulários: label ausente, foco invisível e erro só pela cor.",
+   "username": "front.exemplo",
+   "fullName": "",
+   "duration": 87,
+   "takenAt": null,
+   "location": null,
+   "thumb": null,
+   "video": null,
+   "subtitles": null,
+   "collections": [
+    "3"
+   ],
+   "ai": {
+    "title": "Três erros de acessibilidade em formulários",
+    "summary": "3 erros de acessibilidade em formulários: label ausente, foco invisível e erro só pela cor.",
+    "area": "Programação",
+    "topics": [
+     "Front-end",
+     "Testes"
+    ],
+    "entities": []
+   }
+  },
+  {
+   "code": "DEMO0018",
+   "mediaType": 2,
+   "caption": "Playwright: seu primeiro teste de ponta a ponta em 5 minutos, com gravação de passos. playwright.dev",
+   "username": "qa.exemplo",
+   "fullName": "",
+   "duration": 34,
+   "takenAt": null,
+   "location": null,
+   "thumb": null,
+   "video": null,
+   "subtitles": null,
+   "collections": [
+    "3"
+   ],
+   "ai": {
+    "title": "Primeiro teste de ponta a ponta com Playwright",
+    "summary": "Playwright: seu primeiro teste de ponta a ponta em 5 minutos, com gravação de passos. playwright.dev",
+    "area": "Programação",
+    "topics": [
+     "Testes"
+    ],
+    "entities": [
+     {
+      "name": "Playwright",
+      "kind": "ferramenta",
+      "url": "https://playwright.dev"
+     }
+    ]
+   }
+  },
+  {
+   "code": "DEMO0019",
+   "mediaType": 2,
+   "caption": "Pirâmide de testes na prática: quantos unitários, integração e ponta a ponta.",
+   "username": "qa.exemplo",
+   "fullName": "",
+   "duration": 51,
+   "takenAt": null,
+   "location": null,
+   "thumb": null,
+   "video": null,
+   "subtitles": null,
+   "collections": [
+    "3"
+   ],
+   "ai": {
+    "title": "Pirâmide de testes na prática",
+    "summary": "Pirâmide de testes na prática: quantos unitários, integração e ponta a ponta.",
+    "area": "Programação",
+    "topics": [
+     "Testes"
+    ],
+    "entities": []
+   }
+  },
+  {
+   "code": "DEMO0020",
+   "mediaType": 2,
+   "caption": "Como resumir PDFs longos com o NotebookLM e conferir as fontes citadas.",
+   "username": "ia.exemplo",
+   "fullName": "",
+   "duration": 68,
+   "takenAt": null,
+   "location": null,
+   "thumb": null,
+   "video": null,
+   "subtitles": null,
+   "collections": [
+    "4"
+   ],
+   "ai": {
+    "title": "Resumir PDFs longos com o NotebookLM",
+    "summary": "Como resumir PDFs longos com o NotebookLM e conferir as fontes citadas.",
+    "area": "Inteligência artificial",
+    "topics": [
+     "IA no estudo"
+    ],
+    "entities": [
+     {
+      "name": "NotebookLM",
+      "kind": "ferramenta",
+      "url": null
+     }
+    ]
+   }
+  },
+  {
+   "code": "DEMO0021",
+   "mediaType": 2,
+   "caption": "O que é RAG, explicado com uma biblioteca: buscar primeiro, responder depois.",
+   "username": "ia.exemplo",
+   "fullName": "",
+   "duration": 85,
+   "takenAt": null,
+   "location": null,
+   "thumb": null,
+   "video": null,
+   "subtitles": null,
+   "collections": [
+    "4"
+   ],
+   "ai": {
+    "title": "O que é RAG, explicado com uma biblioteca",
+    "summary": "O que é RAG, explicado com uma biblioteca: buscar primeiro, responder depois.",
+    "area": "Inteligência artificial",
+    "topics": [
+     "Como a IA funciona"
+    ],
+    "entities": []
+   }
+  },
+  {
+   "code": "DEMO0022",
+   "mediaType": 2,
+   "caption": "Transforme anotações soltas em mapa de ideias com Obsidian e IA. Links entre notas valem mais que pastas.",
+   "username": "ia.exemplo",
+   "fullName": "",
+   "duration": 32,
+   "takenAt": null,
+   "location": null,
+   "thumb": null,
+   "video": null,
+   "subtitles": null,
+   "collections": [
+    "4"
+   ],
+   "ai": {
+    "title": "Mapa de ideias com Obsidian e IA",
+    "summary": "Transforme anotações soltas em mapa de ideias com Obsidian e IA. Links entre notas valem mais que pastas.",
+    "area": "Inteligência artificial",
+    "topics": [
+     "IA no estudo",
+     "Organização pessoal"
+    ],
+    "entities": [
+     {
+      "name": "Obsidian",
+      "kind": "ferramenta",
+      "url": null
+     }
+    ]
+   }
+  },
+  {
+   "code": "DEMO0023",
+   "mediaType": 2,
+   "caption": "Um bom prompt tem contexto, objetivo e formato. Compare estes dois exemplos.",
+   "username": "prompt.exemplo",
+   "fullName": "",
+   "duration": 49,
+   "takenAt": null,
+   "location": null,
+   "thumb": null,
+   "video": null,
+   "subtitles": null,
+   "collections": [
+    "4"
+   ],
+   "ai": {
+    "title": "Os três ingredientes de um bom prompt",
+    "summary": "Um bom prompt tem contexto, objetivo e formato. Compare estes dois exemplos.",
+    "area": "Inteligência artificial",
+    "topics": [
+     "Prompts"
+    ],
+    "entities": []
+   }
+  },
+  {
+   "code": "DEMO0024",
+   "mediaType": 2,
+   "caption": "Rodando modelo de linguagem no próprio computador com Ollama: requisitos de memória e primeiros passos. ollama.com",
+   "username": "prompt.exemplo",
+   "fullName": "",
+   "duration": 66,
+   "takenAt": null,
+   "location": null,
+   "thumb": null,
+   "video": null,
+   "subtitles": null,
+   "collections": [
+    "4"
+   ],
+   "ai": {
+    "title": "Modelo de linguagem local com Ollama",
+    "summary": "Rodando modelo de linguagem no próprio computador com Ollama: requisitos de memória e primeiros passos. ollama.com",
+    "area": "Inteligência artificial",
+    "topics": [
+     "Como a IA funciona"
+    ],
+    "entities": [
+     {
+      "name": "Ollama",
+      "kind": "ferramenta",
+      "url": "https://ollama.com"
+     }
+    ]
+   }
+  },
+  {
+   "code": "DEMO0025",
+   "mediaType": 2,
+   "caption": "Regra dos terços sem segredo: quando seguir e quando quebrar.",
+   "username": "foto.exemplo",
+   "fullName": "",
+   "duration": 83,
+   "takenAt": null,
+   "location": null,
+   "thumb": null,
+   "video": null,
+   "subtitles": null,
+   "collections": [
+    "5"
+   ],
+   "ai": {
+    "title": "Regra dos terços: quando seguir e quando quebrar",
+    "summary": "Regra dos terços sem segredo: quando seguir e quando quebrar.",
+    "area": "Fotografia",
+    "topics": [
+     "Composição"
+    ],
+    "entities": []
+   }
+  },
+  {
+   "code": "DEMO0026",
+   "mediaType": 2,
+   "caption": "Triângulo de exposição: ISO, abertura e velocidade em uma única cena.",
+   "username": "foto.exemplo",
+   "fullName": "",
+   "duration": 30,
+   "takenAt": null,
+   "location": null,
+   "thumb": null,
+   "video": null,
+   "subtitles": null,
+   "collections": [
+    "5"
+   ],
+   "ai": {
+    "title": "Triângulo de exposição em uma única cena",
+    "summary": "Triângulo de exposição: ISO, abertura e velocidade em uma única cena.",
+    "area": "Fotografia",
+    "topics": [
+     "Técnica de câmera"
+    ],
+    "entities": []
+   }
+  },
+  {
+   "code": "DEMO0027",
+   "mediaType": 2,
+   "caption": "Fotografia de rua em Paraty: luz lateral das 7h e lente 35 mm.",
+   "username": "foto.exemplo",
+   "fullName": "",
+   "duration": 47,
+   "takenAt": null,
+   "location": {
+    "name": "Paraty",
+    "city": "",
+    "lat": null,
+    "lng": null
+   },
+   "thumb": null,
+   "video": null,
+   "subtitles": null,
+   "collections": [
+    "5"
+   ],
+   "ai": {
+    "title": "Fotografia de rua em Paraty",
+    "summary": "Fotografia de rua em Paraty: luz lateral das 7h e lente 35 mm.",
+    "area": "Fotografia",
+    "topics": [
+     "Composição",
+     "Roteiros"
+    ],
+    "entities": [
+     {
+      "name": "Paraty",
+      "kind": "lugar",
+      "url": null
+     }
+    ]
+   }
+  },
+  {
+   "code": "DEMO0028",
+   "mediaType": 2,
+   "caption": "Edição de cor no Lightroom: comece pelo balanço de branco, depois a curva de tons.",
+   "username": "edicao.exemplo",
+   "fullName": "",
+   "duration": 64,
+   "takenAt": null,
+   "location": null,
+   "thumb": null,
+   "video": null,
+   "subtitles": null,
+   "collections": [
+    "5"
+   ],
+   "ai": {
+    "title": "Edição de cor no Lightroom",
+    "summary": "Edição de cor no Lightroom: comece pelo balanço de branco, depois a curva de tons.",
+    "area": "Fotografia",
+    "topics": [
+     "Edição"
+    ],
+    "entities": [
+     {
+      "name": "Lightroom",
+      "kind": "ferramenta",
+      "url": null
+     }
+    ]
+   }
+  },
+  {
+   "code": "DEMO0029",
+   "mediaType": 2,
+   "caption": "Como fotografar comida com luz de janela e uma folha de isopor.",
+   "username": "edicao.exemplo",
+   "fullName": "",
+   "duration": 81,
+   "takenAt": null,
+   "location": null,
+   "thumb": null,
+   "video": null,
+   "subtitles": null,
+   "collections": [
+    "5"
+   ],
+   "ai": {
+    "title": "Fotografar comida com luz de janela",
+    "summary": "Como fotografar comida com luz de janela e uma folha de isopor.",
+    "area": "Fotografia",
+    "topics": [
+     "Técnica de câmera",
+     "Cozinhar para a semana"
+    ],
+    "entities": []
+   }
+  },
+  {
+   "code": "DEMO0030",
+   "mediaType": 2,
+   "caption": "Hábitos Atômicos em 4 ideias: torne óbvio, atraente, fácil e satisfatório.",
+   "username": "leitura.exemplo",
+   "fullName": "",
+   "duration": 28,
+   "takenAt": null,
+   "location": null,
+   "thumb": null,
+   "video": null,
+   "subtitles": null,
+   "collections": [
+    "6"
+   ],
+   "ai": {
+    "title": "Hábitos Atômicos em quatro ideias",
+    "summary": "Hábitos Atômicos em 4 ideias: torne óbvio, atraente, fácil e satisfatório.",
+    "area": "Leitura e estudo",
+    "topics": [
+     "Livros",
+     "Hábitos"
+    ],
+    "entities": [
+     {
+      "name": "Hábitos Atômicos",
+      "kind": "livro",
+      "url": null
+     }
+    ]
+   }
+  },
+  {
+   "code": "DEMO0031",
+   "mediaType": 2,
+   "caption": "Como leio 2 livros por mês: 20 páginas por dia e notas no Obsidian.",
+   "username": "leitura.exemplo",
+   "fullName": "",
+   "duration": 45,
+   "takenAt": null,
+   "location": null,
+   "thumb": null,
+   "video": null,
+   "subtitles": null,
+   "collections": [
+    "6"
+   ],
+   "ai": {
+    "title": "Como ler dois livros por mês",
+    "summary": "Como leio 2 livros por mês: 20 páginas por dia e notas no Obsidian.",
+    "area": "Leitura e estudo",
+    "topics": [
+     "Livros",
+     "Hábitos"
+    ],
+    "entities": [
+     {
+      "name": "Obsidian",
+      "kind": "ferramenta",
+      "url": null
+     }
+    ]
+   }
+  },
+  {
+   "code": "DEMO0032",
+   "mediaType": 2,
+   "caption": "Dom Casmurro ainda divide leitores. O que observar no narrador antes de tomar partido.",
+   "username": "leitura.exemplo",
+   "fullName": "",
+   "duration": 62,
+   "takenAt": null,
+   "location": null,
+   "thumb": null,
+   "video": null,
+   "subtitles": null,
+   "collections": [
+    "6"
+   ],
+   "ai": {
+    "title": "O narrador de Dom Casmurro",
+    "summary": "Dom Casmurro ainda divide leitores. O que observar no narrador antes de tomar partido.",
+    "area": "Leitura e estudo",
+    "topics": [
+     "Livros",
+     "Narrativa"
+    ],
+    "entities": [
+     {
+      "name": "Dom Casmurro",
+      "kind": "livro",
+      "url": null
+     }
+    ]
+   }
+  },
+  {
+   "code": "DEMO0033",
+   "mediaType": 2,
+   "caption": "Repetição espaçada com Anki: como criar cartões que funcionam. apps.ankiweb.net",
+   "username": "estudo.exemplo",
+   "fullName": "",
+   "duration": 79,
+   "takenAt": null,
+   "location": null,
+   "thumb": null,
+   "video": null,
+   "subtitles": null,
+   "collections": [
+    "6"
+   ],
+   "ai": {
+    "title": "Repetição espaçada com Anki",
+    "summary": "Repetição espaçada com Anki: como criar cartões que funcionam. apps.ankiweb.net",
+    "area": "Leitura e estudo",
+    "topics": [
+     "Métodos de estudo"
+    ],
+    "entities": [
+     {
+      "name": "Anki",
+      "kind": "ferramenta",
+      "url": "https://apps.ankiweb.net"
+     }
+    ]
+   }
+  },
+  {
+   "code": "DEMO0034",
+   "mediaType": 2,
+   "caption": "Técnica Feynman: explique para uma criança e descubra o que você não sabe.",
+   "username": "estudo.exemplo",
+   "fullName": "",
+   "duration": 26,
+   "takenAt": null,
+   "location": null,
+   "thumb": null,
+   "video": null,
+   "subtitles": null,
+   "collections": [
+    "6"
+   ],
+   "ai": {
+    "title": "Técnica Feynman para aprender de verdade",
+    "summary": "Técnica Feynman: explique para uma criança e descubra o que você não sabe.",
+    "area": "Leitura e estudo",
+    "topics": [
+     "Métodos de estudo"
+    ],
+    "entities": []
+   }
+  },
+  {
+   "code": "DEMO0035",
+   "mediaType": 2,
+   "caption": "Método STAR para entrevistas: situação, tarefa, ação e resultado, com um exemplo.",
+   "username": "carreira.exemplo",
+   "fullName": "",
+   "duration": 43,
+   "takenAt": null,
+   "location": null,
+   "thumb": null,
+   "video": null,
+   "subtitles": null,
+   "collections": [
+    "7"
+   ],
+   "ai": {
+    "title": "Método STAR para entrevistas",
+    "summary": "Método STAR para entrevistas: situação, tarefa, ação e resultado, com um exemplo.",
+    "area": "Carreira",
+    "topics": [
+     "Entrevistas"
+    ],
+    "entities": []
+   }
+  },
+  {
+   "code": "DEMO0036",
+   "mediaType": 2,
+   "caption": "Currículo de uma página: verbos de ação e números. O que cortar primeiro.",
+   "username": "carreira.exemplo",
+   "fullName": "",
+   "duration": 60,
+   "takenAt": null,
+   "location": null,
+   "thumb": null,
+   "video": null,
+   "subtitles": null,
+   "collections": [
+    "7"
+   ],
+   "ai": {
+    "title": "Currículo de uma página",
+    "summary": "Currículo de uma página: verbos de ação e números. O que cortar primeiro.",
+    "area": "Carreira",
+    "topics": [
+     "Currículo e perfil"
+    ],
+    "entities": []
+   }
+  },
+  {
+   "code": "DEMO0037",
+   "mediaType": 2,
+   "caption": "LinkedIn: 3 ajustes no título do perfil que ajudam recrutadores a encontrar você.",
+   "username": "carreira.exemplo",
+   "fullName": "",
+   "duration": 77,
+   "takenAt": null,
+   "location": null,
+   "thumb": null,
+   "video": null,
+   "subtitles": null,
+   "collections": [
+    "7"
+   ],
+   "ai": {
+    "title": "Três ajustes no título do LinkedIn",
+    "summary": "LinkedIn: 3 ajustes no título do perfil que ajudam recrutadores a encontrar você.",
+    "area": "Carreira",
+    "topics": [
+     "Currículo e perfil"
+    ],
+    "entities": [
+     {
+      "name": "LinkedIn",
+      "kind": "site",
+      "url": null
+     }
+    ]
+   }
+  },
+  {
+   "code": "DEMO0038",
+   "mediaType": 2,
+   "caption": "Como responder \"qual a sua pretensão salarial?\" sem travar.",
+   "username": "carreira.exemplo",
+   "fullName": "",
+   "duration": 94,
+   "takenAt": null,
+   "location": null,
+   "thumb": null,
+   "video": null,
+   "subtitles": null,
+   "collections": [
+    "7"
+   ],
+   "ai": {
+    "title": "Como responder sobre pretensão salarial",
+    "summary": "Como responder \"qual a sua pretensão salarial?\" sem travar.",
+    "area": "Carreira",
+    "topics": [
+     "Entrevistas"
+    ],
+    "entities": []
+   }
+  },
+  {
+   "code": "DEMO0039",
+   "mediaType": 2,
+   "caption": "Planejamento semanal no Notion: 3 prioridades, blocos de foco e revisão na sexta.",
+   "username": "foco.exemplo",
+   "fullName": "",
+   "duration": 41,
+   "takenAt": null,
+   "location": null,
+   "thumb": null,
+   "video": null,
+   "subtitles": null,
+   "collections": [
+    "7"
+   ],
+   "ai": {
+    "title": "Planejamento semanal no Notion",
+    "summary": "Planejamento semanal no Notion: 3 prioridades, blocos de foco e revisão na sexta.",
+    "area": "Carreira",
+    "topics": [
+     "Organização pessoal",
+     "Hábitos"
+    ],
+    "entities": [
+     {
+      "name": "Notion",
+      "kind": "ferramenta",
+      "url": null
+     }
+    ]
+   }
+  },
+  {
+   "code": "DEMO0040",
+   "mediaType": 2,
+   "caption": "Mobilidade de quadril em 6 minutos para quem passa o dia sentado.",
+   "username": "corpo.exemplo",
+   "fullName": "",
+   "duration": 58,
+   "takenAt": null,
+   "location": null,
+   "thumb": null,
+   "video": null,
+   "subtitles": null,
+   "collections": [
+    "8"
+   ],
+   "ai": {
+    "title": "Mobilidade de quadril em seis minutos",
+    "summary": "Mobilidade de quadril em 6 minutos para quem passa o dia sentado.",
+    "area": "Saúde",
+    "topics": [
+     "Exercícios"
+    ],
+    "entities": []
+   }
+  },
+  {
+   "code": "DEMO0041",
+   "mediaType": 2,
+   "caption": "Primeiros 5 km: plano de 8 semanas alternando caminhada e corrida.",
+   "username": "corpo.exemplo",
+   "fullName": "",
+   "duration": 75,
+   "takenAt": null,
+   "location": null,
+   "thumb": null,
+   "video": null,
+   "subtitles": null,
+   "collections": [
+    "8"
+   ],
+   "ai": {
+    "title": "Plano de 8 semanas para os primeiros 5 km",
+    "summary": "Primeiros 5 km: plano de 8 semanas alternando caminhada e corrida.",
+    "area": "Saúde",
+    "topics": [
+     "Exercícios",
+     "Hábitos"
+    ],
+    "entities": []
+   }
+  },
+  {
+   "code": "DEMO0042",
+   "mediaType": 2,
+   "caption": "Treino em casa com um par de halteres: 4 exercícios, 3 séries.",
+   "username": "corpo.exemplo",
+   "fullName": "",
+   "duration": 92,
+   "takenAt": null,
+   "location": null,
+   "thumb": null,
+   "video": null,
+   "subtitles": null,
+   "collections": [
+    "8"
+   ],
+   "ai": {
+    "title": "Treino em casa com halteres",
+    "summary": "Treino em casa com um par de halteres: 4 exercícios, 3 séries.",
+    "area": "Saúde",
+    "topics": [
+     "Exercícios"
+    ],
+    "entities": []
+   }
+  },
+  {
+   "code": "DEMO0043",
+   "mediaType": 2,
+   "caption": "Higiene do sono: luz baixa, horário fixo e nada de café depois das 14h.",
+   "username": "sono.exemplo",
+   "fullName": "",
+   "duration": 39,
+   "takenAt": null,
+   "location": null,
+   "thumb": null,
+   "video": null,
+   "subtitles": null,
+   "collections": [
+    "8"
+   ],
+   "ai": {
+    "title": "Higiene do sono",
+    "summary": "Higiene do sono: luz baixa, horário fixo e nada de café depois das 14h.",
+    "area": "Saúde",
+    "topics": [
+     "Sono",
+     "Hábitos",
+     "Café"
+    ],
+    "entities": []
+   }
+  },
+  {
+   "code": "DEMO0044",
+   "mediaType": 2,
+   "caption": "Cidade de Deus: como a montagem conta a passagem do tempo.",
+   "username": "cinema.exemplo",
+   "fullName": "",
+   "duration": 56,
+   "takenAt": null,
+   "location": null,
+   "thumb": null,
+   "video": null,
+   "subtitles": null,
+   "collections": [
+    "9"
+   ],
+   "ai": {
+    "title": "A passagem do tempo em Cidade de Deus",
+    "summary": "Cidade de Deus: como a montagem conta a passagem do tempo.",
+    "area": "Cinema",
+    "topics": [
+     "Narrativa"
+    ],
+    "entities": [
+     {
+      "name": "Cidade de Deus",
+      "kind": "filme",
+      "url": null
+     }
+    ]
+   }
+  },
+  {
+   "code": "DEMO0045",
+   "mediaType": 2,
+   "caption": "Central do Brasil e a fotografia que muda de cor junto com a estrada.",
+   "username": "cinema.exemplo",
+   "fullName": "",
+   "duration": 73,
+   "takenAt": null,
+   "location": null,
+   "thumb": null,
+   "video": null,
+   "subtitles": null,
+   "collections": [
+    "9"
+   ],
+   "ai": {
+    "title": "A cor da estrada em Central do Brasil",
+    "summary": "Central do Brasil e a fotografia que muda de cor junto com a estrada.",
+    "area": "Cinema",
+    "topics": [
+     "Narrativa",
+     "Composição"
+    ],
+    "entities": [
+     {
+      "name": "Central do Brasil",
+      "kind": "filme",
+      "url": null
+     }
+    ]
+   }
+  },
+  {
+   "code": "DEMO0046",
+   "mediaType": 2,
+   "caption": "A Viagem de Chihiro: 5 detalhes de cenário que contam história sem fala.",
+   "username": "cinema.exemplo",
+   "fullName": "",
+   "duration": 90,
+   "takenAt": null,
+   "location": null,
+   "thumb": null,
+   "video": null,
+   "subtitles": null,
+   "collections": [
+    "9"
+   ],
+   "ai": {
+    "title": "Cenários que contam história em Chihiro",
+    "summary": "A Viagem de Chihiro: 5 detalhes de cenário que contam história sem fala.",
+    "area": "Cinema",
+    "topics": [
+     "Narrativa"
+    ],
+    "entities": [
+     {
+      "name": "A Viagem de Chihiro",
+      "kind": "filme",
+      "url": null
+     }
+    ]
+   }
+  }
+ ]
+}

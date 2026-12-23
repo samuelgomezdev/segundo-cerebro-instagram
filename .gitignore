@@ -1,0 +1,8 @@
+node_modules/
+# Dados pessoais: salvos, miniaturas e cofre do Obsidian nunca vão para o Git
+/data/
+/vault/
+/site/
+.env
+*.log
+.claude/

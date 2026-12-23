@@ -1,0 +1,19 @@
+{
+  "name": "segundo-cerebro-instagram",
+  "version": "0.1.0",
+  "description": "Transforma os vídeos salvos do Instagram em um grafo de conhecimento organizado por IA.",
+  "type": "module",
+  "private": true,
+  "engines": { "node": ">=22.13" },
+  "scripts": {
+    "start": "node server.mjs",
+    "demo": "node server.mjs --demo",
+    "site": "node scripts/gerar-site.mjs",
+    "organizar": "node scripts/organizar.mjs",
+    "test": "node --test test/*.test.mjs",
+    "test:extensao": "node scripts/testar-extensao.mjs"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.25.0"
+  }
+}
