@@ -1,9 +1,9 @@
 // Testa a extensão de verdade em um Chrome isolado, com um Instagram simulado neste computador.
-// Precisa do Chrome (ou CHROME_BIN) e do openssl. Feche o app antes: usa a porta 47800.
+// Precisa do Chrome (ou CHROME_BIN) e do openssl. Usa uma cópia da extensão em outra porta: o app pode ficar aberto.
 import assert from 'node:assert/strict';
 import { execFileSync, spawn } from 'node:child_process';
 import https from 'node:https';
-import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { openDb } from '../lib/db.mjs';
@@ -13,7 +13,8 @@ const dir = mkdtempSync(join(tmpdir(), 'extensao-'));
 const cfg = ['req', '-x509', '-newkey', 'rsa:2048', '-nodes', '-days', '1', '-subj', '/CN=www.instagram.com', '-keyout', 'k.pem', '-out', 'c.pem'];
 execFileSync('openssl', cfg, { cwd: dir, stdio: 'ignore', env: { ...process.env, MSYS_NO_PATHCONV: '1' } });
 
-const media = (code) => ({ media: { code, media_type: 2, caption: { text: `Legenda ${code}` }, user: { username: 'teste' }, saved_collection_ids: ['123'] } });
+const photo = (name) => ({ image_versions2: { candidates: [1440, 1080, 480].map((width) => ({ width, url: `https://a.cdninstagram.com/${name}-${width}.jpg` })) } });
+const media = (code) => ({ media: { code, media_type: code === 'PAGE3A' ? 8 : 2, ...(code === 'PAGE3A' && { carousel_media: [photo('um'), photo('dois')] }), caption: { text: `Legenda ${code}` }, user: { username: 'teste' }, saved_collection_ids: ['123'] } });
 let pages = [['PAGE1A', 'PAGE1B'], ['PAGE2A', 'PAGE2B'], ['PAGE3A']];
 let reads = [];
 const ig = https.createServer({ key: readFileSync(join(dir, 'k.pem')), cert: readFileSync(join(dir, 'c.pem')) }, (req, res) => {
@@ -32,7 +33,12 @@ await new Promise((r) => ig.listen(0, '127.0.0.1', r));
 
 const db = openDb(':memory:');
 const app = createApp({ db, dataDir: dir, autoOrganize: false });
-await new Promise((ok, no) => app.on('error', no).listen(47800, '127.0.0.1', ok));
+await new Promise((ok, no) => app.on('error', no).listen(0, '127.0.0.1', ok));
+const extension = join(dir, 'extension');
+cpSync(join(import.meta.dirname, '..', 'extension'), extension, { recursive: true });
+const background = readFileSync(join(extension, 'background.js'), 'utf8');
+assert.ok(background.includes(':47800'));
+writeFileSync(join(extension, 'background.js'), background.replace(':47800', `:${app.address().port}`));
 
 const chrome = spawn(process.env.CHROME_BIN || 'C:/Program Files/Google/Chrome/Application/chrome.exe', [
   '--headless=new', `--user-data-dir=${join(dir, 'perfil')}`, '--no-first-run', '--disable-sync', '--ignore-certificate-errors',
@@ -59,12 +65,13 @@ const until = async (what, fn, ms = 50_000) => {
 
 let failed = false;
 try {
-  await cdp('Extensions.loadUnpacked', { path: join(import.meta.dirname, '..', 'extension') });
+  await cdp('Extensions.loadUnpacked', { path: extension });
   const { targetId } = await cdp('Target.createTarget', { url: 'https://www.instagram.com/teste/saved/' });
   const { sessionId } = await cdp('Target.attachToTarget', { targetId, flatten: true });
 
   await until('visitar os salvos dispara a primeira leitura completa', () => db.getMeta('lastFull'));
   assert.deepEqual(db.items().map((i) => i.code), pages.flat());
+  assert.deepEqual(db.item('PAGE3A').images, ['um', 'dois'].map((n) => `https://a.cdninstagram.com/${n}-1080.jpg`), 'traz todas as fotos do post');
   assert.deepEqual(db.collections(), [{ id: '123', name: 'Viagens' }]);
   assert.ok(reads.every((r) => r.cookie.includes('sessionid=falso') && r.app), 'usa a sessão já aberta no navegador');
 

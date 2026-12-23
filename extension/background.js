@@ -9,7 +9,13 @@ let running = null;
 
 function slim(m) {
   const images = m.image_versions2?.candidates ?? m.carousel_media?.[0]?.image_versions2?.candidates ?? [];
+  // Fotos do post em boa resolução, para o app ler o que está escrito nelas.
+  const photos = m.media_type === 2 ? [] : (m.carousel_media ?? [m]).map((c) => {
+    const all = c.image_versions2?.candidates ?? [];
+    return (all.find((x) => x.width <= 1080) ?? all[0])?.url;
+  }).filter(Boolean);
   return {
+    images: photos,
     code: m.code, mediaType: m.media_type, caption: m.caption?.text ?? '',
     username: m.user?.username, fullName: m.user?.full_name, duration: m.video_duration, takenAt: m.taken_at,
     location: m.location && { name: m.location.name, city: m.location.city, lat: m.location.lat, lng: m.location.lng },
@@ -43,7 +49,7 @@ async function doSync(forceFull) {
   const account = (await chrome.cookies.get({ url: IG, name: 'ds_user_id' }))?.value;
   if (!account) throw new Error('Entre na sua conta em instagram.com e tente de novo.');
 
-  const full = forceFull || !status.lastFull || Date.now() - Date.parse(status.lastFull) > FULL_EVERY;
+  const full = forceFull || status.needImages || !status.lastFull || Date.now() - Date.parse(status.lastFull) > FULL_EVERY;
   const known = new Set((await app('/api/known')).codes);
   const items = [];
   let cursor = '', complete = false, failure = null;

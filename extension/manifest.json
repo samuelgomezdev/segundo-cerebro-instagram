@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Segundo Cérebro: salvos do Instagram",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Envia os seus salvos do Instagram para o app Segundo Cérebro neste computador.",
   "permissions": ["alarms", "cookies", "storage", "webRequest"],
   "host_permissions": ["https://www.instagram.com/*", "http://127.0.0.1/*"],

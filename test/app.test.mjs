@@ -13,6 +13,7 @@ import { cleanDetails, enrich } from '../lib/enrich.mjs';
 import { checkLink, isPrivate, norm } from '../lib/weblink.mjs';
 import { cleanItem } from '../lib/sanitize.mjs';
 import { needsAudio } from '../lib/transcribe.mjs';
+import { addsInfo, needsScreen, pickFrames } from '../lib/screen.mjs';
 import { exportVault } from '../lib/vault.mjs';
 import { createApp, loadDemo } from '../server.mjs';
 
@@ -169,3 +170,42 @@ test('ouve só vídeos com pouca informação e refaz a organização uma vez', 
   assert.equal((await organize(db, { ask: fakeAsk, log() {} })).total, 1);
   assert.equal((await organize(db, { ask: fakeAsk, log() {} })).total, 0);
 });
+
+test('escolhe os quadros que mostram a lista inteira', () => {
+  const texts = Array.from({ length: 60 }, (_, i) => `fala${i} solta${i}`);
+  ['Amelia', 'Birdman', 'Casablanca', 'Drive', 'Encanto', 'Fargo', 'Gravidade'].forEach((f, k) => { for (let i = 0; i < 3; i++) texts[k * 8 + i] = `filme ${f}`; });
+  const seen = pickFrames(texts).map((i) => texts[i]).join(' ');
+  for (const f of ['Amelia', 'Birdman', 'Casablanca', 'Drive', 'Encanto', 'Fargo', 'Gravidade']) assert.ok(seen.includes(f), f);
+  assert.ok(pickFrames(texts).length <= 18);
+  assert.deepEqual(pickFrames(['', '', '']), [0, 1, 2]);
+  assert.equal(pickFrames(Array(60).fill('')).length, 9);
+});
+
+test('texto da tela refaz a organização uma vez e só se trouxer novidade', async () => {
+  assert.ok(needsScreen({ screen: null, video: 'x' }) && needsScreen({ screen: null, images: ['x'] }));
+  assert.ok(!needsScreen({ screen: '', video: 'x' }) && !needsScreen({ screen: null, images: [] }));
+  assert.ok(!addsInfo({ screen: 'Bolo de cenoura com chocolate', caption: 'Bolo de CENOURA com chocolate quente', transcript: null }));
+
+  const db = openDb(':memory:');
+  db.upsertItems([item('AAAAA'), item('BBBBB')]);
+  await organize(db, { ask: fakeAsk, log() {} });
+  db.setScreen('AAAAA', '1. Zodíaco\n2. Amnésia\n3. Os Infiltrados\n4. Django Livre');
+  db.setScreen('BBBBB', '');
+  assert.equal((await organize(db, { ask: fakeAsk, log() {} })).total, 1);
+  assert.equal((await organize(db, { ask: fakeAsk, log() {} })).total, 0);
+  assert.match(buildGraph(db.items(), []).nodes.find((n) => n.code === 'AAAAA').screen, /Amnésia/);
+});
+
+test('listas longas não são cortadas', () => {
+  const names = Array.from({ length: 30 }, (_, i) => `Filme ${i + 1}`);
+  const d = cleanDetails({ points: names, ordered: false, ingredients: [], places: [], copy: '', missing: '' }, { caption: '' });
+  assert.equal(d.points.length, 30);
+});
+
+test('pede leitura completa só enquanto faltarem as fotos dos posts', () => withApp({}, async ({ base, post }) => {
+  const status = async () => (await (await fetch(`${base}/api/status`)).json()).needImages;
+  await post({ account: '1', items: [item('AAAAA', { mediaType: 8 }), item('BBBBB', { mediaType: 2 })] });
+  assert.equal(await status(), true);
+  await post({ account: '1', items: [item('AAAAA', { mediaType: 8, images: ['https://a.cdninstagram.com/1.jpg', 'https://evil.example/2.jpg'] })] });
+  assert.equal(await status(), false);
+}));

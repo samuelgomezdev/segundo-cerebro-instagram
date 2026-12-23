@@ -40,6 +40,7 @@ Abra http://127.0.0.1:47801.
 |---|---|---|
 | `IA_PROVEDOR` | `cli` (Claude Code) ou `api` | `api` se houver `ANTHROPIC_API_KEY` |
 | `IA_MODELO` | Modelo do Claude | `claude-opus-5-6` |
+| `IA_MODELO_TELA` | Modelo que lê o texto da tela | `claude-haiku-5-5` |
 | `WHISPER_MODELO` | Modelo de transcrição | `small` |
 
 `npm run organizar -- --refazer` recria as áreas e reclassifica tudo.
@@ -54,12 +55,12 @@ A extensão usa a sessão que já está aberta no navegador. Ela não pede senha
 
 ## Privacidade
 
-Os dados ficam em `data/` e `vault/`, no seu computador e fora do Git. Para organizar, o app envia à IA a legenda, o autor, o local, a coleção e a fala transcrita de cada vídeo. O áudio não sai do computador. Para achar os sites oficiais, ela pesquisa na web o nome das ferramentas, sites, cursos e produtos citados, e o app visita cada endereço para conferir se ele existe.
+Os dados ficam em `data/` e `vault/`, no seu computador e fora do Git. Para organizar, o app envia à IA a legenda, o autor, o local, a coleção e a fala transcrita de cada vídeo. O áudio não sai do computador; para ler a tela, alguns quadros do vídeo são enviados. Para achar os sites oficiais, ela pesquisa na web o nome das ferramentas, sites, cursos e produtos citados, e o app visita cada endereço para conferir se ele existe.
 
 ## Limites
 
 - O Instagram não tem API oficial para salvos. O projeto usa os mesmos endereços internos do site, que podem mudar sem aviso, e a coleta automatizada pode contrariar os termos de uso. As leituras são espaçadas, mas o risco é de quem usa.
-- A IA lê a legenda e, com o Whisper instalado, ouve a fala dos vídeos de legenda curta. Ela não enxerga as imagens, e a transcrição pode errar nomes.
+- A IA lê a legenda e, com o Whisper instalado, ouve a fala dos vídeos de legenda curta. Com o ffmpeg instalado, também lê o texto que aparece na tela e nas fotos. As leituras podem errar nomes.
 - Salvos feitos no celular aparecem na verificação seguinte, com o navegador e o app abertos.
 
 ## Testes

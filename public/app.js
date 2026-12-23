@@ -31,7 +31,7 @@ const radius = (n) => (n.type === 'area' ? 17 + Math.sqrt(n.count) * 1.1 : n.typ
 
 async function load() {
   const next = await (await fetch(STATIC ? 'graph.json' : 'api/graph')).json();
-  const sig = JSON.stringify([next.nodes.length, next.links.length, next.pending, next.nodes.filter((n) => n.details?.points.length || n.details?.missing || n.details?.places.length).length, next.nodes.reduce((t, n) => t + (n.entities?.filter((e) => e.direct).length ?? 0), 0), next.total, next.collections]);
+  const sig = JSON.stringify([next.nodes.length, next.links.length, next.pending, next.nodes.filter((n) => n.screen).length, next.nodes.filter((n) => n.details?.points.length || n.details?.missing || n.details?.places.length).length, next.nodes.reduce((t, n) => t + (n.entities?.filter((e) => e.direct).length ?? 0), 0), next.total, next.collections]);
   if (sig === signature) return;
   signature = sig;
   const old = byId;
@@ -54,7 +54,7 @@ async function load() {
     n.y = prev?.y ?? Math.sin(home.angle) * ring + Math.sin(i * 2.4) * spread;
     n.vx = n.vy = 0;
     n.text = norm([n.label, n.summary, n.caption, n.username, ...(n.collections ?? []), ...(n.entities ?? []).map((e) => e.name),
-      ...(n.details ? [...n.details.points, ...n.details.ingredients, ...n.details.places.flatMap((p) => [p.name, p.address])] : [])].filter(Boolean).join(' '));
+      n.screen, ...(n.details ? [...n.details.points, ...n.details.ingredients, ...n.details.places.flatMap((p) => [p.name, p.address])] : [])].filter(Boolean).join(' '));
   });
 
   const first = !old.size;
@@ -361,6 +361,7 @@ function details(n) {
     ...(others.length ? block('Pesquisar o que foi citado', el('ul', { class: 'links' }, ...others.map((r) => el('li', {}, outside(r.url, el('span', {}, r.name), el('span', {}, WHERE[r.kind] ?? 'Google')))))) : []),
     ...(of('topic').length ? block('Tópicos', chips(of('topic'))) : []),
     ...(best.length ? block('Relacionados', ...best.map((v) => item(v, 'video'))) : []),
+    n.screen ? el('details', little ? { open: '' } : {}, el('summary', {}, 'Texto que aparece na tela'), el('div', { class: 'caption' }, n.screen)) : null,
     n.caption ? el('details', little ? { open: '' } : {}, el('summary', {}, 'Legenda original'), el('div', { class: 'caption' }, n.caption)) : null].filter(Boolean);
 }
 

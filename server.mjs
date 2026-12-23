@@ -8,6 +8,7 @@ import { buildGraph } from './lib/graph.mjs';
 import { saveMedia } from './lib/media.mjs';
 import { enrich } from './lib/enrich.mjs';
 import { organize } from './lib/organize.mjs';
+import { readScreens } from './lib/screen.mjs';
 import { cleanCollections, cleanItem } from './lib/sanitize.mjs';
 import { transcribe } from './lib/transcribe.mjs';
 import { exportVault } from './lib/vault.mjs';
@@ -28,7 +29,7 @@ async function readJson(req, limit = 40e6) {
   try { return JSON.parse(Buffer.concat(chunks)); } catch { throw Object.assign(new Error('JSON inválido'), { status: 400 }); }
 }
 
-export function createApp({ db, dataDir, vaultDir, demo = false, autoOrganize = true, organizeFn = organize, enrichFn = enrich, transcribeFn = transcribe }) {
+export function createApp({ db, dataDir, vaultDir, demo = false, autoOrganize = true, organizeFn = organize, enrichFn = enrich, transcribeFn = transcribe, screenFn = readScreens }) {
   const thumbs = join(dataDir, 'thumbs');
   const graph = () => buildGraph(db.items(), db.collections(), db.links());
   const job = { running: false, again: false, done: 0, total: 0, failed: 0, error: null };
@@ -42,6 +43,7 @@ export function createApp({ db, dataDir, vaultDir, demo = false, autoOrganize = 
         Object.assign(job, { done: 0, total: 0, failed: 0, error: null });
         const onProgress = (p) => Object.assign(job, p);
         await transcribeFn(db, { dataDir, onProgress });
+        await screenFn(db, { dataDir, onProgress });
         const first = await organizeFn(db, { onProgress });
         const last = first.stopped ? null : await enrichFn(db, { onProgress });
         job.error = last?.error ?? first.error;
@@ -53,7 +55,7 @@ export function createApp({ db, dataDir, vaultDir, demo = false, autoOrganize = 
     } finally { job.running = false; }
   }
 
-  const status = () => ({ app: 'segundo-cerebro', demo, total: db.items().length, lastSync: db.getMeta('lastSync'), lastFull: db.getMeta('lastFull'), job });
+  const status = () => ({ app: 'segundo-cerebro', demo, total: db.items().length, needImages: db.items().some((i) => i.mediaType && i.mediaType !== 2 && !i.images), lastSync: db.getMeta('lastSync'), lastFull: db.getMeta('lastFull'), job });
 
   async function sync(body) {
     const account = String(body.account ?? '');
