@@ -6,3 +6,7 @@ node_modules/
 .env
 *.log
 .claude/
+
+# Whisper
+/.venv/
+__pycache__/

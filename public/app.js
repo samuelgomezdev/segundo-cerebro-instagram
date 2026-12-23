@@ -9,6 +9,7 @@ const norm = (s) => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
 
 let data = { nodes: [], links: [], collections: [] };
 let nodes = [], links = [], byId = new Map(), near = new Map();
+let lastStatus = null;
 let selected = null, hover = null, matches = null, heat = 0, frame = 0, signature = '';
 const view = { x: 0, y: 0, k: 1 };
 
@@ -30,7 +31,7 @@ const radius = (n) => (n.type === 'area' ? 17 + Math.sqrt(n.count) * 1.1 : n.typ
 
 async function load() {
   const next = await (await fetch(STATIC ? 'graph.json' : 'api/graph')).json();
-  const sig = JSON.stringify([next.nodes.length, next.links.length, next.pending, next.total, next.collections]);
+  const sig = JSON.stringify([next.nodes.length, next.links.length, next.pending, next.nodes.filter((n) => n.details?.points.length || n.details?.missing || n.details?.places.length).length, next.nodes.reduce((t, n) => t + (n.entities?.filter((e) => e.direct).length ?? 0), 0), next.total, next.collections]);
   if (sig === signature) return;
   signature = sig;
   const old = byId;
@@ -52,7 +53,8 @@ async function load() {
     n.x = prev?.x ?? Math.cos(home.angle) * ring + Math.cos(i * 2.4) * spread;
     n.y = prev?.y ?? Math.sin(home.angle) * ring + Math.sin(i * 2.4) * spread;
     n.vx = n.vy = 0;
-    n.text = norm([n.label, n.summary, n.caption, n.username, ...(n.collections ?? []), ...(n.entities ?? []).map((e) => e.name)].filter(Boolean).join(' '));
+    n.text = norm([n.label, n.summary, n.caption, n.username, ...(n.collections ?? []), ...(n.entities ?? []).map((e) => e.name),
+      ...(n.details ? [...n.details.points, ...n.details.ingredients, ...n.details.places.flatMap((p) => [p.name, p.address])] : [])].filter(Boolean).join(' '));
   });
 
   const first = !old.size;
@@ -66,7 +68,7 @@ async function load() {
   select.value = data.collections.includes(current) ? current : '';
   showEmpty();
   filter();
-  if (selected) open(byId.get(selected.id) ?? null, false);
+  if (selected) { selected = byId.get(selected.id) ?? null; open(selected, false); }
   draw();
 }
 
@@ -87,14 +89,14 @@ async function refreshStatus() {
   if (STATIC) { $('status').textContent = `Demonstração com ${data.total} salvos fictícios`; return; }
   let text;
   try {
-    const s = await (await fetch('api/status')).json();
+    const s = lastStatus = await (await fetch('api/status')).json();
     const when = s.lastSync ? new Date(s.lastSync).toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' }) : null;
     text = s.demo ? `Demonstração com ${s.total} salvos fictícios`
-      : s.job.running ? (s.job.total ? `Organizando: ${s.job.done} de ${s.job.total}` : 'Preparando a organização…')
+      : s.job.running ? (s.job.total ? `${s.job.stage ?? 'Organizando'}: ${s.job.done} de ${s.job.total}` : 'Preparando a organização…')
       : s.job.error ? `A IA parou: ${s.job.error}`
       : when ? `${s.total} salvos, sincronizados em ${when}` : 'Nada sincronizado ainda';
     if (!s.demo) await load();
-  } catch { text = 'O app local não está respondendo'; }
+  } catch { lastStatus = null; text = 'O app local não está respondendo'; }
   $('status').textContent = text;
 }
 
@@ -322,30 +324,67 @@ function details(n) {
     const videos = n.type === 'area' ? nodes.filter((m) => m.type === 'video' && m.area === n.id) : of('video');
     const topics = nodes.filter((m) => m.type === 'topic' && m.area === n.id).sort((a, b) => b.count - a.count);
     return [top, el('h2', {}, n.label), el('p', { class: 'meta' }, videos.length === 1 ? '1 vídeo' : `${videos.length} vídeos`),
-      ...(n.url ? [el('ul', { class: 'links' }, el('li', {}, outside(n.url, el('span', {}, 'Abrir na web'), el('span', {}, n.kind))))] : []),
+      ...(n.url ? [el('ul', { class: 'sites' }, el('li', {}, outside(n.url, el('strong', {}, n.direct ? 'Abrir o site' : 'Pesquisar'), el('span', {}, n.direct ? pretty(n.url) : WHERE[n.kind] ?? 'Google'))))] : []),
       ...(topics.length ? [el('h3', {}, 'Tópicos'), chips(topics)] : []),
       el('h3', {}, 'Vídeos'), ...videos.map((v) => item(v, 'video'))];
   }
 
+  const d = { points: [], ingredients: [], places: [], copy: '', missing: '', ...n.details };
   const url = `https://www.instagram.com/p/${encodeURIComponent(n.code)}/`;
-  const media = el('button', { type: 'button', class: 'media', onclick: () => media.replaceWith(el('iframe', { src: `${url}embed/`, title: n.label, allow: 'encrypted-media; fullscreen', allowfullscreen: '' })) },
-    el('img', { src: `thumb/${n.code}`, alt: '', onerror: (e) => e.target.remove() }), el('span', { class: 'play' }, 'Assistir aqui'));
-  media.style.minHeight = '64px';
   const time = n.duration ? `${Math.floor(n.duration / 60)}:${String(Math.round(n.duration % 60)).padStart(2, '0')}` : null;
-  const places = n.place ? [{ name: n.place.name, kind: 'local do post', url: n.place.url }] : [];
-  const refs = [...places, ...n.entities];
+  const sites = n.entities.filter((e) => e.direct);
+  // Um lugar com ficha própria não precisa aparecer de novo na lista de citados.
+  const shown = d.places.map((p) => norm(p.name));
+  const seen = (name) => shown.some((s) => s.includes(norm(name)) || norm(name).includes(s));
+  const places = [...d.places, ...(n.place && !d.places.length ? [{ ...n.place }] : [])];
+  const others = n.entities.filter((e) => !e.direct && !(e.kind === 'lugar' && seen(e.name)));
   const related = new Map();
   for (const hub of [...of('topic'), ...of('entity')]) for (const v of near.get(hub.id)) if (v.type === 'video' && v !== n) related.set(v, (related.get(v) ?? 0) + (hub.type === 'entity' ? 2 : 1));
   const best = [...related].sort((a, b) => b[1] - a[1]).slice(0, 6).map(([v]) => v);
+  const block = (title, ...kids) => [el('h3', {}, title), ...kids];
+  const little = !d.points.length && !d.ingredients.length && !d.places.length && !d.copy;
 
-  return [top, data.demo ? null : media, el('h2', {}, n.label),
+  const media = el('button', { type: 'button', class: 'media', onclick: () => media.replaceWith(el('iframe', { src: `${url}embed/`, title: n.label, allow: 'encrypted-media; fullscreen', allowfullscreen: '' })) },
+    el('img', { src: `thumb/${n.code}`, alt: '', onerror: (e) => e.target.remove() }), el('span', { class: 'play' }, 'Assistir aqui'));
+
+  return [top, el('h2', {}, n.label),
     el('p', { class: 'meta' }, [`@${n.username}`, time, ...n.collections].filter(Boolean).join(', ')),
     el('p', {}, n.summary),
-    data.demo ? el('p', { class: 'meta' }, 'Este vídeo é fictício.') : (() => { const a = outside(url, 'Abrir no Instagram'); a.className = 'primary'; return a; })(),
-    ...(refs.length ? [el('h3', {}, 'Citados no vídeo'), el('ul', { class: 'links' }, ...refs.map((r) => el('li', {}, outside(r.url, el('span', {}, r.name), el('span', {}, r.direct ? 'site' : r.kind)))))] : []),
-    ...(of('topic').length ? [el('h3', {}, 'Tópicos'), chips(of('topic'))] : []),
-    ...(best.length ? [el('h3', {}, 'Relacionados'), ...best.map((v) => item(v, 'video'))] : []),
-    n.caption ? el('details', {}, el('summary', {}, 'Legenda original'), el('div', { class: 'caption' }, n.caption)) : null].filter(Boolean);
+    ...(sites.length ? block('Sites', el('ul', { class: 'sites' }, ...sites.map((s) => el('li', {}, outside(s.url, el('strong', {}, s.name), el('span', {}, pretty(s.url))))))) : []),
+    ...(places.length ? block(places.length === 1 ? 'Lugar' : 'Lugares', el('ul', { class: 'places' }, ...places.map((p) => el('li', {},
+      el('strong', {}, p.name), ...[p.address, p.hours, p.price].filter(Boolean).map((x) => el('span', {}, x)), outside(p.url, 'Ver no mapa'))))) : []),
+    ...(d.ingredients.length ? block('Ingredientes', el('ul', { class: 'text' }, ...d.ingredients.map((x) => el('li', {}, x)))) : []),
+    ...(d.points.length ? block(d.ordered ? 'Passo a passo' : 'Detalhes', el(d.ordered ? 'ol' : 'ul', { class: 'text' }, ...d.points.map((x) => el('li', {}, x)))) : []),
+    ...(d.copy ? block('Para copiar', el('pre', {}, d.copy), copyButton(d.copy)) : []),
+    d.missing ? el('p', { class: 'missing' }, el('strong', {}, 'Só no Instagram: '), d.missing) : null,
+    ...(data.demo ? [el('p', { class: 'meta' }, 'Este vídeo é fictício.')] : [media, el('p', { class: 'meta' }, outside(url, 'Abrir no Instagram'))]),
+    ...(others.length ? block('Pesquisar o que foi citado', el('ul', { class: 'links' }, ...others.map((r) => el('li', {}, outside(r.url, el('span', {}, r.name), el('span', {}, WHERE[r.kind] ?? 'Google')))))) : []),
+    ...(of('topic').length ? block('Tópicos', chips(of('topic'))) : []),
+    ...(best.length ? block('Relacionados', ...best.map((v) => item(v, 'video'))) : []),
+    n.caption ? el('details', little ? { open: '' } : {}, el('summary', {}, 'Legenda original'), el('div', { class: 'caption' }, n.caption)) : null].filter(Boolean);
+}
+
+const WHERE = { lugar: 'Maps', filme: 'onde assistir', livro: 'Google Livros' };
+const pretty = (url) => url.replace(/^https:\/\/(www\.)?/, '').replace(/\/$/, '');
+function copyButton(value) {
+  const b = el('button', { type: 'button', class: 'chip', onclick: async () => {
+    try { await navigator.clipboard.writeText(value); b.textContent = 'Copiado'; } catch { b.textContent = 'Selecione o texto e use Ctrl+C'; }
+    setTimeout(() => { b.textContent = 'Copiar'; }, 2000);
+  } }, 'Copiar');
+  return b;
+}
+
+/* ---------- Manual ---------- */
+
+function nextStep(s) {
+  if (STATIC || s?.demo) return 'Esta é uma demonstração. Clique em uma área, depois em um tópico e em um vídeo para ver como funciona.';
+  if (!s) return 'O app foi fechado. Abra de novo o arquivo "Abrir Segundo Cerebro" na pasta do projeto.';
+  if (!s.lastSync) return 'Falta conectar o Instagram. Siga a parte "Instalar em um computador novo", no fim deste manual.';
+  if (s.job.running) return `Nada. O app está trabalhando (${s.job.stage ?? 'organizando'}: ${s.job.done} de ${s.job.total}). Deixe a janela preta aberta.`;
+  if (s.job.error) return `A IA parou: ${s.job.error} Veja "Se algo der errado", mais abaixo.`;
+  const hours = (Date.now() - Date.parse(s.lastSync)) / 3.6e6;
+  if (hours > 24) return `A última atualização foi há ${Math.floor(hours / 24) === 1 ? '1 dia' : `${Math.floor(hours / 24)} dias`}. Abra o Chrome, clique no ícone da extensão e em Sincronizar agora.`;
+  return 'Nada. Está tudo em dia, e os próximos salvos entram sozinhos.';
 }
 
 /* ---------- Início ---------- */
@@ -355,7 +394,10 @@ $('collection').addEventListener('change', filter);
 $('zoomIn').addEventListener('click', () => zoom(1.4));
 $('zoomOut').addEventListener('click', () => zoom(1 / 1.4));
 $('fit').addEventListener('click', fit);
-addEventListener('keydown', (e) => { if (e.key === 'Escape' && selected) open(null); });
+$('helpOpen').addEventListener('click', () => { $('now').textContent = nextStep(lastStatus); $('help').showModal(); $('help').scrollTop = 0; });
+$('helpClose').addEventListener('click', () => $('help').close());
+$('help').addEventListener('click', (e) => { if (e.target === $('help')) $('help').close(); });
+addEventListener('keydown', (e) => { if (e.key === 'Escape' && selected && !$('help').open) open(null); });
 new ResizeObserver(draw).observe(canvas);
 await load().catch(() => {});
 refreshStatus();

@@ -12,5 +12,5 @@ const html = readFileSync(join(site, 'index.html'), 'utf8');
 writeFileSync(join(site, 'index.html'), html.replace('<html lang="pt-BR">', '<html lang="pt-BR" data-static>'));
 const db = openDb(':memory:');
 loadDemo(db);
-writeFileSync(join(site, 'graph.json'), JSON.stringify({ ...buildGraph(db.items(), db.collections()), demo: true }));
+writeFileSync(join(site, 'graph.json'), JSON.stringify({ ...buildGraph(db.items(), db.collections(), db.links()), demo: true }));
 console.log('Demonstração gerada em site/');

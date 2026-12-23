@@ -78,6 +78,33 @@
       "url": null
      }
     ]
+   },
+   "details": {
+    "points": [],
+    "ordered": false,
+    "ingredients": [],
+    "places": [
+     {
+      "name": "Miradouro da Graça, Lisboa",
+      "address": "",
+      "hours": "",
+      "price": ""
+     },
+     {
+      "name": "Miradouro de Santa Catarina, Lisboa",
+      "address": "",
+      "hours": "",
+      "price": ""
+     },
+     {
+      "name": "Miradouro da Senhora do Monte, Lisboa",
+      "address": "",
+      "hours": "",
+      "price": ""
+     }
+    ],
+    "copy": "",
+    "missing": ""
    }
   },
   {
@@ -116,6 +143,14 @@
       "url": null
      }
     ]
+   },
+   "details": {
+    "points": [],
+    "ordered": false,
+    "ingredients": [],
+    "places": [],
+    "copy": "",
+    "missing": "O passo a passo da montagem das listas no Google Maps e do banco de dados no Notion não está na legenda."
    }
   },
   {
@@ -152,6 +187,21 @@
       "url": null
      }
     ]
+   },
+   "details": {
+    "points": [],
+    "ordered": false,
+    "ingredients": [],
+    "places": [
+     {
+      "name": "Trilha da Fumaça",
+      "address": "",
+      "hours": "",
+      "price": ""
+     }
+    ],
+    "copy": "",
+    "missing": ""
    }
   },
   {
@@ -178,6 +228,14 @@
      "Bagagem"
     ],
     "entities": []
+   },
+   "details": {
+    "points": [],
+    "ordered": false,
+    "ingredients": [],
+    "places": [],
+    "copy": "",
+    "missing": "A legenda promete o checklist completo, mas só cita três itens; o restante não está no texto."
    }
   },
   {
@@ -219,6 +277,27 @@
       "url": null
      }
     ]
+   },
+   "details": {
+    "points": [],
+    "ordered": false,
+    "ingredients": [],
+    "places": [
+     {
+      "name": "San Telmo, Buenos Aires",
+      "address": "",
+      "hours": "domingo",
+      "price": ""
+     },
+     {
+      "name": "Livraria El Ateneo, Buenos Aires",
+      "address": "",
+      "hours": "",
+      "price": ""
+     }
+    ],
+    "copy": "",
+    "missing": "Os nomes dos cafés notáveis e a divisão do roteiro por dia não estão na legenda."
    }
   },
   {
@@ -250,6 +329,14 @@
       "url": null
      }
     ]
+   },
+   "details": {
+    "points": [],
+    "ordered": false,
+    "ingredients": [],
+    "places": [],
+    "copy": "",
+    "missing": "O passo a passo para ativar o alerta de preço e comparar datas flexíveis não está na legenda."
    }
   },
   {
@@ -275,6 +362,19 @@
      "Pães"
     ],
     "entities": []
+   },
+   "details": {
+    "points": [],
+    "ordered": false,
+    "ingredients": [
+     "500 g de farinha",
+     "350 ml de água",
+     "100 g de levain",
+     "10 g de sal"
+    ],
+    "places": [],
+    "copy": "",
+    "missing": "O modo de preparo, além das 12 horas de geladeira, e o tempo de forno não estão na legenda."
    }
   },
   {
@@ -300,6 +400,18 @@
      "Cozinhar para a semana"
     ],
     "entities": []
+   },
+   "details": {
+    "points": [],
+    "ordered": false,
+    "ingredients": [
+     "tomate (quantidade não informada)",
+     "alho (quantidade não informada)",
+     "azeite (quantidade não informada)"
+    ],
+    "places": [],
+    "copy": "",
+    "missing": "As quantidades dos ingredientes não estão na legenda."
    }
   },
   {
@@ -325,6 +437,19 @@
      "Cozinhar para a semana"
     ],
     "entities": []
+   },
+   "details": {
+    "points": [],
+    "ordered": false,
+    "ingredients": [
+     "frango (quantidade não informada)",
+     "grão-de-bico (quantidade não informada)",
+     "arroz (quantidade não informada)",
+     "legumes (quantidade não informada)"
+    ],
+    "places": [],
+    "copy": "",
+    "missing": "As quantidades, os temperos e o modo de preparo não estão na legenda."
    }
   },
   {
@@ -350,6 +475,17 @@
      "Cozinhar para a semana"
     ],
     "entities": []
+   },
+   "details": {
+    "points": [],
+    "ordered": false,
+    "ingredients": [
+     "grão-de-bico (quantidade não informada)",
+     "gelo (quantidade não informada)"
+    ],
+    "places": [],
+    "copy": "",
+    "missing": "A lista completa de ingredientes, as quantidades e o modo de preparo não estão na legenda."
    }
   },
   {
@@ -386,6 +522,17 @@
       "url": null
      }
     ]
+   },
+   "details": {
+    "points": [],
+    "ordered": false,
+    "ingredients": [
+     "15 g de café",
+     "250 ml de água"
+    ],
+    "places": [],
+    "copy": "",
+    "missing": ""
    }
   },
   {
@@ -411,6 +558,14 @@
      "Café"
     ],
     "entities": []
+   },
+   "details": {
+    "points": [],
+    "ordered": false,
+    "ingredients": [],
+    "places": [],
+    "copy": "",
+    "missing": "A moagem e o tempo de extração de cada método não estão na legenda."
    }
   },
   {
@@ -442,6 +597,14 @@
       "url": null
      }
     ]
+   },
+   "details": {
+    "points": [],
+    "ordered": false,
+    "ingredients": [],
+    "places": [],
+    "copy": "",
+    "missing": "A explicação da diferença entre merge e rebase e de quando usar cada um só está no vídeo."
    }
   },
   {
@@ -473,6 +636,14 @@
       "url": "https://sqlite.org"
      }
     ]
+   },
+   "details": {
+    "points": [],
+    "ordered": false,
+    "ingredients": [],
+    "places": [],
+    "copy": "",
+    "missing": "As explicações sobre índices, modo WAL e full-text search só estão no vídeo."
    }
   },
   {
@@ -504,6 +675,14 @@
       "url": null
      }
     ]
+   },
+   "details": {
+    "points": [],
+    "ordered": false,
+    "ingredients": [],
+    "places": [],
+    "copy": "",
+    "missing": "A analogia da cozinha que explica imagem, contêiner e volume só está no vídeo."
    }
   },
   {
@@ -535,6 +714,14 @@
       "url": "https://cssgridgarden.com"
      }
     ]
+   },
+   "details": {
+    "points": [],
+    "ordered": false,
+    "ingredients": [],
+    "places": [],
+    "copy": "",
+    "missing": "A regra para decidir entre CSS Grid e Flexbox só está no vídeo."
    }
   },
   {
@@ -561,6 +748,14 @@
      "Testes"
     ],
     "entities": []
+   },
+   "details": {
+    "points": [],
+    "ordered": false,
+    "ingredients": [],
+    "places": [],
+    "copy": "",
+    "missing": "Os detalhes sobre os três erros só estão no vídeo."
    }
   },
   {
@@ -592,6 +787,14 @@
       "url": "https://playwright.dev"
      }
     ]
+   },
+   "details": {
+    "points": [],
+    "ordered": false,
+    "ingredients": [],
+    "places": [],
+    "copy": "",
+    "missing": "O passo a passo do primeiro teste com gravação só está no vídeo."
    }
   },
   {
@@ -617,6 +820,14 @@
      "Testes"
     ],
     "entities": []
+   },
+   "details": {
+    "points": [],
+    "ordered": false,
+    "ingredients": [],
+    "places": [],
+    "copy": "",
+    "missing": "As quantidades recomendadas de cada tipo de teste só estão no vídeo."
    }
   },
   {
@@ -648,6 +859,14 @@
       "url": null
      }
     ]
+   },
+   "details": {
+    "points": [],
+    "ordered": false,
+    "ingredients": [],
+    "places": [],
+    "copy": "",
+    "missing": "O passo a passo para resumir PDFs e conferir as fontes só está no vídeo."
    }
   },
   {
@@ -673,6 +892,14 @@
      "Como a IA funciona"
     ],
     "entities": []
+   },
+   "details": {
+    "points": [],
+    "ordered": false,
+    "ingredients": [],
+    "places": [],
+    "copy": "",
+    "missing": "A explicação completa de RAG com a analogia da biblioteca só está no vídeo."
    }
   },
   {
@@ -705,6 +932,14 @@
       "url": null
      }
     ]
+   },
+   "details": {
+    "points": [],
+    "ordered": false,
+    "ingredients": [],
+    "places": [],
+    "copy": "",
+    "missing": "O passo a passo para criar o mapa de ideias com Obsidian e IA só está no vídeo."
    }
   },
   {
@@ -730,6 +965,14 @@
      "Prompts"
     ],
     "entities": []
+   },
+   "details": {
+    "points": [],
+    "ordered": false,
+    "ingredients": [],
+    "places": [],
+    "copy": "",
+    "missing": "Os dois exemplos de prompt comparados só aparecem no vídeo."
    }
   },
   {
@@ -761,6 +1004,14 @@
       "url": "https://ollama.com"
      }
     ]
+   },
+   "details": {
+    "points": [],
+    "ordered": false,
+    "ingredients": [],
+    "places": [],
+    "copy": "",
+    "missing": "Os requisitos de memória e os primeiros passos com o Ollama só estão no vídeo."
    }
   },
   {
@@ -786,6 +1037,14 @@
      "Composição"
     ],
     "entities": []
+   },
+   "details": {
+    "points": [],
+    "ordered": false,
+    "ingredients": [],
+    "places": [],
+    "copy": "",
+    "missing": "A explicação de quando seguir e quando quebrar a regra não está na legenda."
    }
   },
   {
@@ -811,6 +1070,14 @@
      "Técnica de câmera"
     ],
     "entities": []
+   },
+   "details": {
+    "points": [],
+    "ordered": false,
+    "ingredients": [],
+    "places": [],
+    "copy": "",
+    "missing": "A demonstração de ISO, abertura e velocidade na cena não está na legenda."
    }
   },
   {
@@ -848,6 +1115,21 @@
       "url": null
      }
     ]
+   },
+   "details": {
+    "points": [],
+    "ordered": false,
+    "ingredients": [],
+    "places": [
+     {
+      "name": "Paraty",
+      "address": "",
+      "hours": "",
+      "price": ""
+     }
+    ],
+    "copy": "",
+    "missing": ""
    }
   },
   {
@@ -879,6 +1161,14 @@
       "url": null
      }
     ]
+   },
+   "details": {
+    "points": [],
+    "ordered": false,
+    "ingredients": [],
+    "places": [],
+    "copy": "",
+    "missing": "Os ajustes de balanço de branco e curva de tons não estão detalhados na legenda."
    }
   },
   {
@@ -905,6 +1195,14 @@
      "Cozinhar para a semana"
     ],
     "entities": []
+   },
+   "details": {
+    "points": [],
+    "ordered": false,
+    "ingredients": [],
+    "places": [],
+    "copy": "",
+    "missing": "A forma de posicionar a comida, a janela e o isopor não está na legenda."
    }
   },
   {
@@ -937,6 +1235,14 @@
       "url": null
      }
     ]
+   },
+   "details": {
+    "points": [],
+    "ordered": false,
+    "ingredients": [],
+    "places": [],
+    "copy": "",
+    "missing": "A explicação de como aplicar cada uma das 4 ideias não está na legenda."
    }
   },
   {
@@ -969,6 +1275,14 @@
       "url": null
      }
     ]
+   },
+   "details": {
+    "points": [],
+    "ordered": false,
+    "ingredients": [],
+    "places": [],
+    "copy": "",
+    "missing": "O modo de organizar as notas no Obsidian não está na legenda."
    }
   },
   {
@@ -1001,6 +1315,14 @@
       "url": null
      }
     ]
+   },
+   "details": {
+    "points": [],
+    "ordered": false,
+    "ingredients": [],
+    "places": [],
+    "copy": "",
+    "missing": "Os pontos a observar no narrador não estão na legenda."
    }
   },
   {
@@ -1032,6 +1354,14 @@
       "url": "https://apps.ankiweb.net"
      }
     ]
+   },
+   "details": {
+    "points": [],
+    "ordered": false,
+    "ingredients": [],
+    "places": [],
+    "copy": "",
+    "missing": "As orientações para criar cartões que funcionam não estão na legenda."
    }
   },
   {
@@ -1057,6 +1387,14 @@
      "Métodos de estudo"
     ],
     "entities": []
+   },
+   "details": {
+    "points": [],
+    "ordered": false,
+    "ingredients": [],
+    "places": [],
+    "copy": "",
+    "missing": ""
    }
   },
   {
@@ -1082,6 +1420,14 @@
      "Entrevistas"
     ],
     "entities": []
+   },
+   "details": {
+    "points": [],
+    "ordered": false,
+    "ingredients": [],
+    "places": [],
+    "copy": "",
+    "missing": "O exemplo de resposta com o método STAR não está na legenda."
    }
   },
   {
@@ -1107,6 +1453,14 @@
      "Currículo e perfil"
     ],
     "entities": []
+   },
+   "details": {
+    "points": [],
+    "ordered": false,
+    "ingredients": [],
+    "places": [],
+    "copy": "",
+    "missing": "A indicação do que cortar primeiro do currículo não está na legenda."
    }
   },
   {
@@ -1138,6 +1492,14 @@
       "url": null
      }
     ]
+   },
+   "details": {
+    "points": [],
+    "ordered": false,
+    "ingredients": [],
+    "places": [],
+    "copy": "",
+    "missing": "Quais são os 3 ajustes no título do perfil não aparece na legenda."
    }
   },
   {
@@ -1163,6 +1525,14 @@
      "Entrevistas"
     ],
     "entities": []
+   },
+   "details": {
+    "points": [],
+    "ordered": false,
+    "ingredients": [],
+    "places": [],
+    "copy": "",
+    "missing": "A forma de responder à pergunta não está na legenda."
    }
   },
   {
@@ -1195,6 +1565,14 @@
       "url": null
      }
     ]
+   },
+   "details": {
+    "points": [],
+    "ordered": false,
+    "ingredients": [],
+    "places": [],
+    "copy": "",
+    "missing": "A legenda não detalha como montar o planejamento no Notion."
    }
   },
   {
@@ -1220,6 +1598,14 @@
      "Exercícios"
     ],
     "entities": []
+   },
+   "details": {
+    "points": [],
+    "ordered": false,
+    "ingredients": [],
+    "places": [],
+    "copy": "",
+    "missing": "Os exercícios de mobilidade não estão descritos na legenda."
    }
   },
   {
@@ -1246,6 +1632,14 @@
      "Hábitos"
     ],
     "entities": []
+   },
+   "details": {
+    "points": [],
+    "ordered": false,
+    "ingredients": [],
+    "places": [],
+    "copy": "",
+    "missing": "A divisão semana a semana do plano não está na legenda."
    }
   },
   {
@@ -1271,6 +1665,14 @@
      "Exercícios"
     ],
     "entities": []
+   },
+   "details": {
+    "points": [],
+    "ordered": false,
+    "ingredients": [],
+    "places": [],
+    "copy": "",
+    "missing": "Os nomes dos 4 exercícios e as repetições não estão na legenda."
    }
   },
   {
@@ -1298,6 +1700,14 @@
      "Café"
     ],
     "entities": []
+   },
+   "details": {
+    "points": [],
+    "ordered": false,
+    "ingredients": [],
+    "places": [],
+    "copy": "",
+    "missing": ""
    }
   },
   {
@@ -1329,6 +1739,14 @@
       "url": null
      }
     ]
+   },
+   "details": {
+    "points": [],
+    "ordered": false,
+    "ingredients": [],
+    "places": [],
+    "copy": "",
+    "missing": "A análise da montagem não está na legenda."
    }
   },
   {
@@ -1361,6 +1779,14 @@
       "url": null
      }
     ]
+   },
+   "details": {
+    "points": [],
+    "ordered": false,
+    "ingredients": [],
+    "places": [],
+    "copy": "",
+    "missing": "A análise das mudanças de cor na fotografia não está na legenda."
    }
   },
   {
@@ -1392,7 +1818,57 @@
       "url": null
      }
     ]
+   },
+   "details": {
+    "points": [],
+    "ordered": false,
+    "ingredients": [],
+    "places": [],
+    "copy": "",
+    "missing": "Quais são os 5 detalhes de cenário não aparece na legenda."
    }
+  }
+ ],
+ "links": [
+  {
+   "key": "git",
+   "url": "https://git-scm.com/"
+  },
+  {
+   "key": "docker",
+   "url": "https://www.docker.com/"
+  },
+  {
+   "key": "notion",
+   "url": "https://www.notion.com/"
+  },
+  {
+   "key": "lightroom",
+   "url": "https://www.adobe.com/products/photoshop-lightroom.html"
+  },
+  {
+   "key": "obsidian",
+   "url": "https://obsidian.md/"
+  },
+  {
+   "key": "google maps",
+   "url": "https://www.google.com/maps"
+  },
+  {
+   "key": "linkedin",
+   "url": "https://www.linkedin.com/"
+  },
+  {
+   "key": "google flights",
+   "url": "https://www.google.com/travel/flights"
+  },
+  {
+   "key": "notebooklm",
+   "url": "https://notebooklm.google.com/"
+  },
+  {
+   "key": "v60",
+   "url": "https://global.hario.com/product/coffee/dripper/VD.html"
   }
  ]
 }

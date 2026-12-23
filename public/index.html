@@ -10,7 +10,7 @@
 <body>
   <aside id="side" aria-label="Navegação">
     <header>
-      <h1>Segundo cérebro</h1>
+      <div class="title"><h1>Segundo cérebro</h1><button id="helpOpen" type="button">Como usar</button></div>
       <p id="status" role="status">Carregando…</p>
     </header>
     <div class="filters">
@@ -29,6 +29,61 @@
     </div>
   </main>
   <section id="panel" aria-label="Detalhes" tabindex="-1" hidden></section>
+  <dialog id="help" aria-labelledby="helpTitle">
+    <div class="helpTop"><h2 id="helpTitle">Como usar</h2><button id="helpClose" class="close" type="button" aria-label="Fechar o manual">×</button></div>
+    <div class="now"><h3>O que você precisa fazer agora</h3><p id="now"></p></div>
+
+    <h3>No dia a dia</h3>
+    <ol>
+      <li><strong>Abra o app.</strong> Na pasta do projeto, dê dois cliques em <em>Abrir Segundo Cerebro</em>. Uma janela preta abre junto; deixe-a aberta enquanto usar.</li>
+      <li><strong>Salve vídeos no Instagram</strong> como sempre, no celular ou no computador.</li>
+      <li><strong>Espere.</strong> Com o app e o Chrome abertos, os salvos novos entram a cada hora, e a IA organiza sozinha.</li>
+      <li><strong>Está com pressa?</strong> Clique no ícone da extensão no Chrome e em <em>Sincronizar agora</em>.</li>
+    </ol>
+    <p>O que você salvar com o app fechado não se perde: entra na sincronização seguinte.</p>
+
+    <h3>Encontrar um vídeo</h3>
+    <ul>
+      <li><strong>Pela busca:</strong> digite um assunto, lugar, ingrediente ou autor. Ela também procura dentro das legendas.</li>
+      <li><strong>Pela lista:</strong> clique em uma área, depois em um tópico.</li>
+      <li><strong>Pela coleção:</strong> escolha uma das suas coleções do Instagram.</li>
+      <li><strong>Pelo mapa:</strong> arraste para mover e use a roda do mouse para aproximar. Clique em um ponto para abrir.</li>
+    </ul>
+
+    <h3>O que cada ponto significa</h3>
+    <ul class="legend">
+      <li><span class="mark big"></span>Área, como Receitas ou Viagens</li>
+      <li><span class="mark ring"></span>Tópico dentro de uma área</li>
+      <li><span class="mark small"></span>Vídeo salvo</li>
+      <li><span class="mark diamond"></span>Algo citado em dois ou mais vídeos</li>
+    </ul>
+
+    <h3>Ao abrir um vídeo</h3>
+    <p>Você vê o resumo, os sites, os endereços e o passo a passo sem sair daqui. <em>Assistir aqui</em> toca o vídeo nesta página. Se aparecer <em>Só no Instagram</em>, o texto diz o que falta e por que valeria abrir o post.</p>
+    <p>A IA lê a legenda e, quando ela diz pouco, ouve a fala do vídeo. Ela não enxerga as imagens, e a transcrição pode errar nomes. Confira horários e preços antes de sair de casa.</p>
+
+    <h3>Usar no Obsidian</h3>
+    <p>No Obsidian, escolha <em>Abrir pasta como cofre</em> e selecione a pasta <code>vault</code> do projeto. O app reescreve essas notas; crie as suas em arquivos separados.</p>
+
+    <h3>Se algo der errado</h3>
+    <dl>
+      <dt>A página não abre</dt><dd>O app está fechado. Dê dois cliques em <em>Abrir Segundo Cerebro</em>.</dd>
+      <dt>A extensão mostra um "!"</dt><dd>Clique nela para ler o motivo. Quase sempre basta abrir o app ou entrar no Instagram pelo Chrome e sincronizar de novo.</dd>
+      <dt>A IA parou por causa do login</dt><dd>Abra o PowerShell, digite <code>claude auth login</code>, entre na conta e sincronize de novo.</dd>
+      <dt>A IA parou por limite de uso</dt><dd>Espere o limite do seu plano renovar e sincronize. Ela continua de onde parou.</dd>
+      <dt>Uma coleção está sem nome</dt><dd>No Chrome, abra Perfil &gt; Salvos no Instagram e role até o fim.</dd>
+      <dt>As áreas não ficaram boas</dt><dd>Feche o app e, na pasta do projeto, rode <code>npm run organizar -- --refazer</code>. Isso refaz tudo e gasta mais do seu plano.</dd>
+    </dl>
+
+    <h3>Instalar em um computador novo</h3>
+    <ol>
+      <li>Instale o Node.js e o Claude Code, e entre na conta com <code>claude auth login</code>.</li>
+      <li>Copie a pasta do projeto e dê dois cliques em <em>Abrir Segundo Cerebro</em>.</li>
+      <li>No Chrome, abra <code>chrome://extensions</code>, ligue o Modo do desenvolvedor, clique em <em>Carregar sem compactação</em> e escolha a pasta <code>extension</code>.</li>
+      <li>Opcional, para a IA ouvir os vídeos: instale o Python e o ffmpeg e, na pasta do projeto, rode <code>npm run instalar-audio</code>.</li>
+      <li>Entre no Instagram pelo Chrome, abra Perfil &gt; Salvos e role até o fim.</li>
+    </ol>
+  </dialog>
   <script type="module" src="app.js"></script>
 </body>
 </html>

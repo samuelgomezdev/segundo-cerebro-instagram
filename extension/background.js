@@ -31,7 +31,7 @@ async function app(path, body) {
   let res;
   try {
     res = await fetch(APP + path, body && { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
-  } catch { throw new Error('O app não está aberto neste computador (npm start).'); }
+  } catch { throw new Error('O app não está aberto neste computador (arquivo Abrir Segundo Cerebro).'); }
   const out = await res.json();
   if (!res.ok) throw new Error(out.error);
   return out;

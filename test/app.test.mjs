@@ -9,7 +9,10 @@ import { AiUnavailable } from '../lib/ai.mjs';
 import { buildGraph } from '../lib/graph.mjs';
 import { parseSubtitles } from '../lib/media.mjs';
 import { cleanResult, organize } from '../lib/organize.mjs';
+import { cleanDetails, enrich } from '../lib/enrich.mjs';
+import { checkLink, isPrivate, norm } from '../lib/weblink.mjs';
 import { cleanItem } from '../lib/sanitize.mjs';
+import { needsAudio } from '../lib/transcribe.mjs';
 import { exportVault } from '../lib/vault.mjs';
 import { createApp, loadDemo } from '../server.mjs';
 
@@ -111,4 +114,58 @@ test('exporta o cofre sem apagar notas da pessoa', () => {
 
 test('lê legendas WebVTT', () => {
   assert.equal(parseSubtitles('WEBVTT\n\n1\n00:00.000 --> 00:01.000\nOlá\n\n00:01.000 --> 00:02.000\nOlá\n<b>mundo</b>'), 'Olá mundo');
+});
+
+test('endereço, horário e preço só passam se os números estiverem na legenda', () => {
+  const raw = { points: ['a', ' '], ordered: false, ingredients: ['500 g de farinha', '3 ovos'], copy: 'rm -rf /', missing: '',
+    places: [{ name: 'Café', address: 'Rua A, 10', hours: '9h às 18h', price: 'R$ 99' }] };
+  const d = cleanDetails(raw, { caption: 'Café na Rua A, 10, das 9h. 500 g de farinha' });
+  assert.deepEqual(d.places, [{ name: 'Café', address: 'Rua A, 10', hours: '', price: '' }]);
+  assert.deepEqual(d.ingredients, ['500 g de farinha']);
+  assert.deepEqual(d.points, ['a']);
+  assert.equal(d.copy, '', 'comando que não está na legenda não vira texto para copiar');
+});
+
+test('confere o site antes de guardar', async () => {
+  const page = (status, body = '', headers = {}) => async () => new Response(body, { status, headers });
+  assert.equal(await checkLink('https://example.com/', 'Playwright', page(200, '<title>Playwright</title>')), 'https://example.com/');
+  assert.equal(await checkLink('https://example.com/', 'Playwright', page(200, '<title>Domínio à venda</title>')), null);
+  assert.equal(await checkLink('https://example.com/', 'Playwright', page(404)), null);
+  const never = async () => { throw new Error('não deveria acessar'); };
+  for (const u of ['https://127.0.0.1/', 'https://localhost/', 'https://192.168.0.1/', 'file:///c:/x', 'https://example.com:8443/']) assert.equal(await checkLink(u, 'x', never), null);
+  assert.equal(await checkLink('https://example.com/', 'x', page(302, '', { location: 'https://127.0.0.1/' })), null);
+  assert.ok(isPrivate('10.0.0.1') && isPrivate('::1') && isPrivate('172.20.0.1') && !isPrivate('8.8.8.8'));
+});
+
+test('completa detalhes e sites uma vez só', async () => {
+  const db = openDb(':memory:');
+  db.upsertItems([item('AAAAA', { caption: 'Conheça a ferramenta Notion para organizar a semana inteira' }), item('BBBBB', { caption: '#tech @alguem' })]);
+  for (const c of ['AAAAA', 'BBBBB']) db.setAi(c, { title: c, summary: 's', area: 'X', topics: [], entities: [{ name: 'Notion', kind: 'ferramenta', url: null }] });
+  let calls = 0;
+  const ask = async ({ web }) => { calls++; return { items: [web ? { n: 0, url: 'https://notion.com' } : { n: 0, points: ['p'], ordered: false, ingredients: [], places: [], copy: '', missing: '' }] }; };
+  const options = { ask, check: async (u) => u, log() {} };
+  await enrich(db, options);
+  assert.equal(calls, 2);
+  assert.match(db.item('BBBBB').details.missing, /próprio vídeo/);
+  const video = buildGraph(db.items(), [], db.links()).nodes.find((n) => n.code === 'AAAAA');
+  assert.deepEqual(video.entities[0], { name: 'Notion', kind: 'ferramenta', url: 'https://notion.com', direct: true });
+  assert.equal(db.links()[0].key, norm('Notion'));
+  await enrich(db, options);
+  assert.equal(calls, 2);
+});
+
+test('ouve só vídeos com pouca informação e refaz a organização uma vez', async () => {
+  const video = 'https://a.cdninstagram.com/v.mp4', long = 'x'.repeat(300);
+  assert.ok(needsAudio({ transcript: null, video, caption: 'curta', details: null }));
+  assert.ok(!needsAudio({ transcript: '', video, caption: 'curta', details: null }), 'já ouvido, sem fala');
+  assert.ok(!needsAudio({ transcript: null, video, caption: long, details: null }));
+  assert.ok(!needsAudio({ transcript: null, video: null, caption: 'curta', details: null }));
+
+  const db = openDb(':memory:');
+  db.upsertItems([item('AAAAA'), item('BBBBB')]);
+  await organize(db, { ask: fakeAsk, log() {} });
+  db.setTranscript('AAAAA', 'fala '.repeat(30));
+  db.setTranscript('BBBBB', 'la la la');
+  assert.equal((await organize(db, { ask: fakeAsk, log() {} })).total, 1);
+  assert.equal((await organize(db, { ask: fakeAsk, log() {} })).total, 0);
 });

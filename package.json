@@ -8,7 +8,9 @@
   "scripts": {
     "start": "node server.mjs",
     "demo": "node server.mjs --demo",
+    "atualizar-demo": "node scripts/atualizar-demo.mjs",
     "site": "node scripts/gerar-site.mjs",
+    "instalar-audio": "node scripts/instalar-audio.mjs",
     "organizar": "node scripts/organizar.mjs",
     "test": "node --test test/*.test.mjs",
     "test:extensao": "node scripts/testar-extensao.mjs"

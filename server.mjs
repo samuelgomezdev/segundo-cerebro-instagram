@@ -1,3 +1,4 @@
+import { spawn } from 'node:child_process';
 import http from 'node:http';
 import { createReadStream, existsSync, readFileSync } from 'node:fs';
 import { dirname, extname, join } from 'node:path';
@@ -5,8 +6,10 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { openDb } from './lib/db.mjs';
 import { buildGraph } from './lib/graph.mjs';
 import { saveMedia } from './lib/media.mjs';
+import { enrich } from './lib/enrich.mjs';
 import { organize } from './lib/organize.mjs';
 import { cleanCollections, cleanItem } from './lib/sanitize.mjs';
+import { transcribe } from './lib/transcribe.mjs';
 import { exportVault } from './lib/vault.mjs';
 
 const ROOT = dirname(fileURLToPath(import.meta.url));
@@ -25,8 +28,9 @@ async function readJson(req, limit = 40e6) {
   try { return JSON.parse(Buffer.concat(chunks)); } catch { throw Object.assign(new Error('JSON inválido'), { status: 400 }); }
 }
 
-export function createApp({ db, dataDir, vaultDir, demo = false, autoOrganize = true, organizeFn = organize }) {
+export function createApp({ db, dataDir, vaultDir, demo = false, autoOrganize = true, organizeFn = organize, enrichFn = enrich, transcribeFn = transcribe }) {
   const thumbs = join(dataDir, 'thumbs');
+  const graph = () => buildGraph(db.items(), db.collections(), db.links());
   const job = { running: false, again: false, done: 0, total: 0, failed: 0, error: null };
 
   async function runJob() {
@@ -36,8 +40,12 @@ export function createApp({ db, dataDir, vaultDir, demo = false, autoOrganize = 
       do {
         job.again = false;
         Object.assign(job, { done: 0, total: 0, failed: 0, error: null });
-        await organizeFn(db, { onProgress: (p) => Object.assign(job, p) });
-        if (vaultDir) exportVault(buildGraph(db.items(), db.collections()), vaultDir);
+        const onProgress = (p) => Object.assign(job, p);
+        await transcribeFn(db, { dataDir, onProgress });
+        const first = await organizeFn(db, { onProgress });
+        const last = first.stopped ? null : await enrichFn(db, { onProgress });
+        job.error = last?.error ?? first.error;
+        if (vaultDir) exportVault(graph(), vaultDir);
       } while (job.again);
     } catch (e) {
       job.error = e.message;
@@ -89,7 +97,7 @@ export function createApp({ db, dataDir, vaultDir, demo = false, autoOrganize = 
       if (req.method !== 'GET') return send(405, { error: 'Método não permitido' });
       if (pathname === '/api/status') return send(200, status());
       if (pathname === '/api/known') return send(200, { codes: db.items().map((i) => i.code) });
-      if (pathname === '/api/graph') return send(200, { ...buildGraph(db.items(), db.collections()), demo });
+      if (pathname === '/api/graph') return send(200, { ...graph(), demo });
 
       const thumb = pathname.match(/^\/thumb\/([\w-]{5,40})$/);
       if (thumb) {
@@ -114,8 +122,14 @@ export function createApp({ db, dataDir, vaultDir, demo = false, autoOrganize = 
 export function loadDemo(db) {
   const demo = JSON.parse(readFileSync(join(ROOT, 'demo', 'salvos.json'), 'utf8'));
   db.saveCollections(demo.collections);
-  db.upsertItems(demo.items.map(({ ai, ...it }) => it));
-  demo.items.forEach((it) => db.setAi(it.code, it.ai));
+  db.upsertItems(demo.items.map(({ ai, details, ...it }) => it));
+  for (const it of demo.items) { db.setAi(it.code, it.ai); if (it.details) db.setDetails(it.code, it.details); }
+  (demo.links ?? []).forEach((l) => db.setLink(l.key, l.url));
+}
+
+function openBrowser(url) {
+  const [cmd, args] = process.platform === 'win32' ? ['cmd', ['/c', 'start', '', url]] : [process.platform === 'darwin' ? 'open' : 'xdg-open', [url]];
+  spawn(cmd, args, { stdio: 'ignore', windowsHide: true }).on('error', () => {});
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
@@ -125,6 +139,15 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   const db = openDb(demo ? ':memory:' : join(dataDir, 'cerebro.db'));
   if (demo) loadDemo(db);
   const server = createApp({ db, dataDir, vaultDir: demo ? null : join(ROOT, 'vault'), demo });
-  server.on('error', (e) => { console.error(e.code === 'EADDRINUSE' ? `A porta ${port} já está em uso. O app já está aberto?` : e); process.exit(1); });
-  server.listen(port, '127.0.0.1', () => console.log(`Segundo cérebro${demo ? ' (demonstração)' : ''}: http://127.0.0.1:${port}`));
+  const url = `http://127.0.0.1:${port}`, open = process.argv.includes('--abrir');
+  server.on('error', (e) => {
+    // Já está aberto: só mostra a página.
+    if (e.code === 'EADDRINUSE' && open) { openBrowser(url); setTimeout(() => process.exit(0), 800); return; }
+    console.error(e.code === 'EADDRINUSE' ? `A porta ${port} já está em uso. O app já está aberto?` : e);
+    process.exit(1);
+  });
+  server.listen(port, '127.0.0.1', () => {
+    console.log(`Segundo cérebro${demo ? ' (demonstração)' : ''}: ${url}`);
+    if (open) { console.log('Deixe esta janela aberta. Para encerrar, feche-a.'); openBrowser(url); }
+  });
 }
